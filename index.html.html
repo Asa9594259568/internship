@@ -1,0 +1,2749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Backend & Full-Stack Off-Campus Internship Roadmap</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', ' system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fafafa;
+      color: #111111;
+      overflow-x: hidden;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f4f4f5;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #a1a1aa;
+      border-radius: 9999px;
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+    .subtopic-row {
+      transition: background-color 0.15s ease;
+    }
+    .subtopic-row:hover {
+      background: #fefce8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Top Header & Readiness Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-zinc-950 flex items-center justify-center font-mono font-bold text-yellow-400 border border-zinc-900">
+              {J}
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-zinc-950">Backend-First Full-Stack Roadmap</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-yellow-100 text-zinc-900 border border-yellow-400">
+                  Off-Campus Internship Edition
+                </span>
+              </div>
+              <p class="text-xs text-zinc-600">Tailored for: Basic Java + Arrays &amp; Binary Search Done &rarr; Recursion &amp; JS Next &rarr; Spring Boot</p>
+            </div>
+          </div>
+          <button id="reset-progress-btn" type="button" class="lg:hidden text-xs px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-300 transition">
+            Reset Default
+          </button>
+        </div>
+
+        <!-- Global Progress Counters -->
+        <div class="flex flex-wrap items-center gap-3 sm:gap-5 bg-zinc-50 px-3.5 py-2 rounded-xl border border-zinc-200">
+          <div class="flex items-center gap-2.5">
+            <div class="text-xs">
+              <span class="text-zinc-500 block">Subtopics Done</span>
+              <span id="header-subtopics-count" class="font-mono font-bold text-zinc-950 text-sm">0 / 0</span>
+            </div>
+            <div class="w-24 sm:w-32 h-2.5 bg-zinc-200 rounded-full overflow-hidden">
+              <div id="header-progress-bar" class="h-full bg-yellow-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="header-progress-pct" class="font-mono text-xs font-bold text-zinc-900">0%</span>
+          </div>
+
+          <div class="h-6 w-px bg-zinc-300 hidden sm:block"></div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <span class="text-zinc-500">Projects Built:</span>
+            <span id="header-projects-count" class="font-mono font-bold text-zinc-950">0 / 6</span>
+          </div>
+
+          <button id="reset-progress-btn-desktop" type="button" class="hidden lg:inline-flex text-xs px-2.5 py-1 rounded-lg bg-white hover:bg-zinc-100 text-zinc-800 border border-zinc-300 transition">
+            Reset Default
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 mt-3 pt-2.5 border-t border-zinc-200 overflow-x-auto custom-scroll" aria-label="Main Views">
+        <button type="button" data-tab="topics" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-zinc-950 text-yellow-400">
+          1. Topics
+        </button>
+        <button type="button" data-tab="roadmap" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100">
+          2. Interactive Roadmap &amp; Subtopics
+        </button>
+        <button type="button" data-tab="timeline" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100">
+          3. Timeline &amp; Checklist (By June)
+        </button>
+        <button type="button" data-tab="projects" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100">
+          4. Stand-Out Portfolio Projects (6)
+        </button>
+        <button type="button" data-tab="internship" class="nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100">
+          5. Off-Campus Internship Playbook
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: TOPICS (ROADMAP.SH INSPIRED FLOWCHART) ==================== -->
+    <section id="view-topics" class="space-y-6">
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-yellow-500 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-zinc-900 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              Visual Topic Maps
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-950">Topics — Visual Skill Tree for Every Core Subject</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 max-w-3xl">
+              Pick a subject below to view its node-and-branch skill tree. Every main box shows the exact list of subtopics inside it—click any subtopic chip to mark it done.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0 bg-zinc-50 px-3.5 py-2 rounded-xl border border-zinc-200">
+            <div class="text-xs">
+              <span class="text-zinc-500 block">Selected Map Progress</span>
+              <span id="topic-map-progress-text" class="font-mono font-bold text-zinc-950 text-sm">0 / 0 Done</span>
+            </div>
+            <div class="w-20 h-2 bg-zinc-200 rounded-full overflow-hidden">
+              <div id="topic-map-progress-bar" class="h-full bg-yellow-500 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subject Selector Pills -->
+        <div class="flex items-center gap-1.5 pt-3 border-t border-zinc-200 overflow-x-auto custom-scroll" id="topic-map-selector">
+          <button type="button" data-map-id="dsa" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 text-yellow-400 whitespace-nowrap transition">
+            DSA in Java
+          </button>
+          <button type="button" data-map-id="javascript" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            JavaScript
+          </button>
+          <button type="button" data-map-id="react" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            React
+          </button>
+          <button type="button" data-map-id="core-java" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            Core Java
+          </button>
+          <button type="button" data-map-id="spring-boot" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            Spring Boot
+          </button>
+          <button type="button" data-map-id="databases" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            PostgreSQL &amp; SQL
+          </button>
+          <button type="button" data-map-id="sys-devops" class="topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            Redis, Docker &amp; System Design
+          </button>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-zinc-600">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-yellow-300 border border-zinc-950"></span> Main Topic Node</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-zinc-400"></span> Pending Subtopic (Click to check)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-zinc-950"></span> Completed Subtopic</span>
+        </div>
+        
+      </div>
+
+      <!-- Visual Flowchart Canvas -->
+      <div id="topic-map-canvas" class="glass-card rounded-2xl p-5 sm:p-8 bg-white">
+        <!-- Dynamically rendered roadmap.sh-style node tree -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: INTERACTIVE ROADMAP & SUBTOPICS (SUBJECT -> TOPIC -> SUBTOPIC) ==================== -->
+    <section id="view-roadmap" class="hidden space-y-6">
+      <!-- Subject Selector Header -->
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-yellow-500 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-zinc-900 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              Step-by-Step Drill-Down
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-950 mt-0.5">Interactive Roadmap &amp; Subtopics</h2>
+            <p class="text-xs sm:text-sm text-zinc-600">
+              1. Pick a <strong class="text-zinc-950">Subject</strong> below &rarr; 2. Click a <strong class="text-zinc-950">Topic</strong> on the left &rarr; 3. Check off its individual <strong class="text-zinc-950">Subtopics</strong> on the right.
+            </p>
+          </div>
+          <div class="relative w-full md:w-64 shrink-0">
+            <input
+              type="text"
+              id="roadmap-search-input"
+              placeholder="Search any subtopic (e.g. Kadane)..."
+              class="w-full bg-white border border-zinc-300 focus:border-zinc-950 rounded-lg pl-3 pr-8 py-2 text-xs text-zinc-950 placeholder-zinc-400 focus:outline-none"
+            />
+            <button type="button" id="clear-search-btn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-900 text-xs font-bold">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Level 1: Subject Cards (Track Selector) -->
+        <div id="track-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-zinc-200">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Level 2 & 3: Master-Detail (Topics Left, Subtopics Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column: Topics inside Selected Subject -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-zinc-200 pb-2.5">
+            <h3 id="selected-subject-heading" class="text-sm font-bold text-zinc-950">Topics</h3>
+            <span id="selected-subject-count" class="font-mono text-[11px] font-semibold text-zinc-500">0 Topics</span>
+          </div>
+          <div id="roadmap-topics-list" class="space-y-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Subtopics of Selected Topic -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 space-y-4" id="roadmap-subtopics-panel">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TIMELINE & CHECKLIST (SPRING BOOT BY JUNE END) ==================== -->
+    <section id="view-timeline" class="hidden space-y-6">
+      <!-- Top Goal Banner -->
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-yellow-500">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-zinc-900 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              7-Month Sprint Target: Dec 2026 &rarr; June 30, 2027
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-950">Timeline &amp; Checklist — Finish Spring Boot by June End</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 max-w-3xl">
+              Your structured 7-month execution plan from <strong class="text-zinc-950">Recursion &amp; JavaScript (Dec 2026)</strong> to <strong class="text-zinc-950">Spring Boot, PostgreSQL, Redis, Docker &amp; Deployed Projects (June 2027)</strong>—paired with your daily hour split and repeatable weekly checklist.
+            </p>
+          </div>
+          <div class="bg-zinc-950 text-yellow-400 px-4 py-2.5 rounded-xl shrink-0 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold">Monthly Plan Progress</div>
+            <div id="timeline-progress-readout" class="font-mono text-base font-bold">0 / 0 Done</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Grid: Daily Study Time-Split Planner + Weekly Checklist -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Daily Study Time-Split Planner (Moved from Playbook) -->
+        <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-zinc-950">Daily Study Time-Split Planner</h3>
+            <span id="hours-readout" class="font-mono text-xs sm:text-sm font-bold text-zinc-950 bg-yellow-100 px-2.5 py-1 rounded-lg border border-yellow-400">4.0 hrs / day</span>
+          </div>
+          <p class="text-xs text-zinc-600">
+            Drag the slider to set your daily coding hours. Keep Java DSA running in parallel with development every day.
+          </p>
+          <div>
+            <input
+              type="range"
+              id="daily-hours-slider"
+              min="2"
+              max="8"
+              step="0.5"
+              value="4"
+              class="w-full accent-zinc-950 cursor-pointer"
+            />
+            <div class="flex justify-between text-[11px] text-zinc-500 font-mono mt-1">
+              <span>2h/day (14h/wk)</span>
+              <span>4h/day (28h/wk)</span>
+              <span>6h/day (42h/wk)</span>
+              <span>8h/day (56h/wk)</span>
+            </div>
+          </div>
+          <div id="time-allocation-cards" class="space-y-2.5 pt-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Weekly Execution Checklist -->
+        <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-zinc-950">Weekly Execution Checklist</h3>
+                <p class="text-xs text-zinc-600">Repeat this core routine every week (reset every Sunday night).</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="weekly-progress-badge" class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-yellow-100 text-zinc-950 border border-yellow-400">0 / 6</span>
+                <button type="button" id="reset-weekly-btn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 text-zinc-800 border border-zinc-300 transition">
+                  New Week (Reset)
+                </button>
+              </div>
+            </div>
+
+            <div id="weekly-checklist-container" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-3 border-t border-zinc-200">
+            <input
+              type="text"
+              id="custom-weekly-input"
+              placeholder="Add a custom goal for this week (e.g., Solve 5 Recursion problems)..."
+              class="flex-1 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-zinc-950"
+            />
+            <button type="button" id="add-weekly-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 hover:bg-zinc-800 text-yellow-400 transition shrink-0">
+              + Add Weekly Task
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Timeline & Checklist (Dec 2026 -> June 2027) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-zinc-950">Monthly Roadmap Checklist (Dec 2026 &rarr; June 2027)</h3>
+            <p class="text-xs text-zinc-600">Check off each monthly deliverable to finish Spring Boot, SQL, Redis, Docker &amp; Projects by June 30.</p>
+          </div>
+        </div>
+        <div id="monthly-timeline-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MUST-BUILD PORTFOLIO PROJECTS ==================== -->
+    <section id="view-projects" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-5 border-l-4 border-l-yellow-500 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-2 text-xs font-bold text-zinc-900 uppercase tracking-wider">
+              <span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+              Top 1% Off-Campus Resume Architecture
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold text-zinc-950">High-Signal Backend &amp; Full-Stack Projects That Stand Out</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 max-w-4xl">
+              Off-campus recruiters reject generic CRUD clones (basic To-Do apps, simple blog APIs, or plain E-Commerce carts). Build systems that solve <strong class="text-zinc-950">real production backend problems</strong>: <span class="bg-yellow-100 text-zinc-950 font-semibold px-1 rounded">Double-Entry FinTech Ledgers, Idempotency Keys, Distributed Rate Limiting (Redis Lua), Concurrency Locking, Sandboxed Code Queues, and Vector RAG</span>.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 shrink-0 text-xs">
+            <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-300">
+              <div class="font-bold text-zinc-500">What 95% Build (Ignored)</div>
+              <ul class="text-zinc-600 mt-1 space-y-0.5 text-[11px]">
+                <li>&times; Basic CRUD To-Do / Notes App</li>
+                <li>&times; Plain E-Commerce Cart without locks</li>
+                <li>&times; Weather / Movie API Wrapper</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-xl bg-yellow-50 border border-yellow-400">
+              <div class="font-bold text-zinc-950">What You Will Build (Shortlisted)</div>
+              <ul class="text-zinc-800 mt-1 space-y-0.5 text-[11px]">
+                <li>&check; ACID Double-Entry FinTech Ledger</li>
+                <li>&check; Redis Lua Rate-Limiter &amp; Webhook DLQ</li>
+                <li>&check; 100-Thread Lock-Safe Ticketing &amp; Judge</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Category Filter Pills -->
+        <div class="flex items-center gap-1.5 pt-3 border-t border-zinc-200 overflow-x-auto custom-scroll" id="project-category-filters">
+          <button type="button" data-proj-cat="all" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 text-yellow-400 whitespace-nowrap transition">
+            All 6 Stand-Out Projects
+          </button>
+          <button type="button" data-proj-cat="fintech" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            FinTech &amp; High Concurrency
+          </button>
+          <button type="button" data-proj-cat="infra" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            Distributed Infra &amp; DevTools
+          </button>
+          <button type="button" data-proj-cat="ai-fullstack" class="proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition">
+            AI Backend &amp; Visual Systems
+          </button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-container" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Dynamically rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: OFF-CAMPUS INTERNSHIP PLAYBOOK ==================== -->
+    <section id="view-internship" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Off-Campus Channels & Readiness Gates -->
+        <div class="lg:col-span-5 space-y-5">
+          <!-- Off-Campus Where to Apply Directory -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-zinc-950">High-Conversion Off-Campus Channels</h3>
+            <div class="space-y-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                <div class="font-bold text-zinc-950">1. Startup Portals (Highest Reply Rate)</div>
+                <p class="text-zinc-600 mt-1">Apply on <strong class="text-zinc-900">Wellfound (AngelList)</strong>, <strong class="text-zinc-900">Y Combinator Work at a Startup</strong>, <strong class="text-zinc-900">Cuvette</strong>, and <strong class="text-zinc-900">Internshala</strong>. Startups value working Spring Boot + React repos over college tier.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                <div class="font-bold text-zinc-950">2. Direct Cold Outreach to Engineers &amp; CTOs</div>
+                <p class="text-zinc-600 mt-1">Send a 5-line message with a live demo link and GitHub architecture diagram to Backend Leads, Engineering Managers, or Founders at 10–200 person companies.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+                <div class="font-bold text-zinc-950">3. Corporate Hiring Challenges &amp; Hackathons</div>
+                <p class="text-zinc-600 mt-1">Track <strong class="text-zinc-900">Unstop</strong>, <strong class="text-zinc-900">HackerEarth</strong>, <strong class="text-zinc-900">Flipkart GRiD</strong>, <strong class="text-zinc-900">Amazon HackOn</strong>, and <strong class="text-zinc-900">JP Morgan Code for Good</strong> where Java + DSA + Backend projects unlock interviews.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Cold-Email / Referral DM Generator & Readiness Checklist -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="glass-card rounded-2xl p-5 space-y-4">
+            <div>
+              <h2 class="text-base font-bold text-zinc-950">Cold Email &amp; LinkedIn Referral Template Generator</h2>
+              <p class="text-xs text-zinc-600 mt-0.5">Customize below and copy a concise, proof-of-work outreach message to send to recruiters or backend engineers.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div>
+                <label for="dm-name" class="block text-zinc-600 font-medium mb-1">Your Name</label>
+                <input id="dm-name" type="text" value="Ayush" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-950" />
+              </div>
+              <div>
+                <label for="dm-recipient" class="block text-zinc-600 font-medium mb-1">Recipient Name / Role</label>
+                <input id="dm-recipient" type="text" value="Rohan" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-950" />
+              </div>
+              <div>
+                <label for="dm-company" class="block text-zinc-600 font-medium mb-1">Target Company</label>
+                <input id="dm-company" type="text" value="Razorpay" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-950" />
+              </div>
+              <div>
+                <label for="dm-project" class="block text-zinc-600 font-medium mb-1">Highlight Project</label>
+                <select id="dm-project" class="w-full bg-white border border-zinc-300 rounded-lg px-3 py-2 text-zinc-950 focus:outline-none focus:border-zinc-950">
+                  <option value="LedgerCore, a Double-Entry FinTech Wallet & P2P Transfer Engine in Java, Spring Boot, and PostgreSQL with idempotent checkout keys and pessimistic locking">LedgerCore: Double-Entry FinTech Engine (Spring Boot)</option>
+                  <option value="SentinelGate, a Distributed API Rate-Limiter & Webhook Delivery Engine using Spring Boot, Redis Lua scripts, and Dead-Letter Queues">SentinelGate: Rate-Limiter & Webhook Engine (Spring Boot + Redis)</option>
+                  <option value="FlashForge, a High-Concurrency Event Ticketing Engine in Spring Boot & Redis verified against 100-thread race conditions">FlashForge: 100-Thread Flash-Sale Ticketing Engine</option>
+                  <option value="CodeJudge, an Asynchronous Docker-Sandboxed Online Code Execution Engine using Spring Boot, Redis Queues, and Server-Sent Events">CodeJudge: Distributed Online Code Judge (Spring Boot + Docker)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="bg-zinc-950 border border-zinc-800 rounded-xl p-4 relative">
+              <pre id="dm-preview-box" class="text-xs text-zinc-100 whitespace-pre-wrap font-mono leading-relaxed"></pre>
+              <div class="mt-3 pt-3 border-t border-zinc-800 flex items-center justify-between">
+                <span class="text-[11px] text-zinc-400">Tip: Attach your GitHub link &amp; 1-page ATS resume PDF.</span>
+                <button type="button" id="copy-dm-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-yellow-400 hover:bg-yellow-300 text-zinc-950 transition">
+                  Copy Outreach Message
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Off-Campus Readiness Checklist -->
+          <div class="glass-card rounded-2xl p-5 space-y-3">
+            <h3 class="text-base font-bold text-zinc-950">Pre-Application Readiness Gates</h3>
+            <p class="text-xs text-zinc-600">Check off these 6 non-negotiable milestones before firing off 50+ off-campus applications:</p>
+            <div id="readiness-gates-list" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 0. ROADMAP.SH-STYLE TOPIC TREES DATA MODEL
+    // =========================================================================
+    const TOPIC_MAPS_DATA = {
+      "dsa": {
+        title: "DSA in Java",
+        subtitle: "From Arrays & Binary Search (Done) to Recursion, Graphs & Dynamic Programming",
+        nodes: [
+          {
+            id: "tm-dsa-1",
+            title: "Arrays & Two Pointers",
+            status: "Done",
+            items: [
+              { id: "tm-dsa-1a", text: "1D & 2D Arrays", done: true },
+              { id: "tm-dsa-1b", text: "Prefix Sum & Carry Forward", done: true },
+              { id: "tm-dsa-1c", text: "Two Pointers", done: true },
+              { id: "tm-dsa-1d", text: "Sliding Window (Fixed + Variable)", done: true },
+              { id: "tm-dsa-1e", text: "Kadane's Algorithm", done: true },
+              { id: "tm-dsa-1f", text: "Dutch National Flag", done: true }
+            ]
+          },
+          {
+            id: "tm-dsa-2",
+            title: "Binary Search",
+            status: "Done",
+            items: [
+              { id: "tm-dsa-2a", text: "Classic 1D Binary Search", done: true },
+              { id: "tm-dsa-2b", text: "Lower & Upper Bound", done: true },
+              { id: "tm-dsa-2c", text: "Rotated Sorted Array", done: true },
+              { id: "tm-dsa-2d", text: "Binary Search on Answer", done: true },
+              { id: "tm-dsa-2e", text: "2D Matrix Search", done: true }
+            ]
+          },
+          {
+            id: "tm-dsa-3",
+            title: "Recursion & Backtracking",
+            status: "Active Now",
+            items: [
+              { id: "tm-dsa-3a", text: "Call Stack & Base Cases" },
+              { id: "tm-dsa-3b", text: "Recursion Trees" },
+              { id: "tm-dsa-3c", text: "Subsets & Subsequences" },
+              { id: "tm-dsa-3d", text: "Combination Sum" },
+              { id: "tm-dsa-3e", text: "Permutations" },
+              { id: "tm-dsa-3f", text: "N-Queens & Sudoku Solver" }
+            ]
+          },
+          {
+            id: "tm-dsa-4",
+            title: "Strings & Hashing",
+            status: "Next",
+            items: [
+              { id: "tm-dsa-4a", text: "String & StringBuilder" },
+              { id: "tm-dsa-4b", text: "Frequency Arrays" },
+              { id: "tm-dsa-4c", text: "HashMap & HashSet" },
+              { id: "tm-dsa-4d", text: "Prefix Sum + HashMap" },
+              { id: "tm-dsa-4e", text: "HashMap Internal Working" },
+              { id: "tm-dsa-4f", text: "Bit Manipulation Basics" }
+            ]
+          },
+          {
+            id: "tm-dsa-5",
+            title: "Linked Lists, Stacks & Queues",
+            status: "Core",
+            items: [
+              { id: "tm-dsa-5a", text: "Singly & Doubly Linked List" },
+              { id: "tm-dsa-5b", text: "Fast & Slow Pointers" },
+              { id: "tm-dsa-5c", text: "LRU Cache (DLL + Map)" },
+              { id: "tm-dsa-5d", text: "ArrayDeque Stack & Queue" },
+              { id: "tm-dsa-5e", text: "Monotonic Stack" },
+              { id: "tm-dsa-5f", text: "Sliding Window Maximum" }
+            ]
+          },
+          {
+            id: "tm-dsa-6",
+            title: "Trees, BSTs & Heaps",
+            status: "Core",
+            items: [
+              { id: "tm-dsa-6a", text: "Pre / In / Postorder DFS" },
+              { id: "tm-dsa-6b", text: "Level Order BFS" },
+              { id: "tm-dsa-6c", text: "Height, Diameter & LCA" },
+              { id: "tm-dsa-6d", text: "Validate & Search BST" },
+              { id: "tm-dsa-6e", text: "Min-Heap & Max-Heap" },
+              { id: "tm-dsa-6f", text: "Top-K & Merge K Lists" }
+            ]
+          },
+          {
+            id: "tm-dsa-7",
+            title: "Graphs, Greedy & Dynamic Programming",
+            status: "OA Finisher",
+            items: [
+              { id: "tm-dsa-7a", text: "Adjacency List, BFS & DFS" },
+              { id: "tm-dsa-7b", text: "Cycle Detection & Topo Sort" },
+              { id: "tm-dsa-7c", text: "Dijkstra & Union-Find" },
+              { id: "tm-dsa-7d", text: "Greedy Intervals" },
+              { id: "tm-dsa-7e", text: "1D & 2D DP (Memoization)" },
+              { id: "tm-dsa-7f", text: "Knapsack, LCS & LIS" }
+            ]
+          }
+        ]
+      },
+      "javascript": {
+        title: "JavaScript (ES6+)",
+        subtitle: "Everything you need in JS to build interactive UIs and connect to Spring Boot APIs",
+        nodes: [
+          {
+            id: "tm-js-1",
+            title: "Language Fundamentals",
+            status: "Start Here",
+            items: [
+              { id: "tm-js-1a", text: "let, const & Block Scope" },
+              { id: "tm-js-1b", text: "Data Types & Type Coercion" },
+              { id: "tm-js-1c", text: "Template Literals" },
+              { id: "tm-js-1d", text: "Functions & Arrow Functions" },
+              { id: "tm-js-1e", text: "Hoisting & Lexical Scope" },
+              { id: "tm-js-1f", text: "Closures" }
+            ]
+          },
+          {
+            id: "tm-js-2",
+            title: "Objects, Arrays & Modern ES6+",
+            status: "Core",
+            items: [
+              { id: "tm-js-2a", text: "Array map(), filter(), reduce()" },
+              { id: "tm-js-2b", text: "find(), some(), every(), sort()" },
+              { id: "tm-js-2c", text: "Object & Array Destructuring" },
+              { id: "tm-js-2d", text: "Spread (...) & Rest Operators" },
+              { id: "tm-js-2e", text: "Optional Chaining (?.) & ??" },
+              { id: "tm-js-2f", text: "JSON.parse() & JSON.stringify()" }
+            ]
+          },
+          {
+            id: "tm-js-3",
+            title: "DOM Manipulation & Events",
+            status: "Interactive UI",
+            items: [
+              { id: "tm-js-3a", text: "querySelector & querySelectorAll" },
+              { id: "tm-js-3b", text: "createElement & innerHTML" },
+              { id: "tm-js-3c", text: "classList & Attributes" },
+              { id: "tm-js-3d", text: "addEventListener" },
+              { id: "tm-js-3e", text: "Event Bubbling & Delegation" },
+              { id: "tm-js-3f", text: "LocalStorage & SessionStorage" }
+            ]
+          },
+          {
+            id: "tm-js-4",
+            title: "Asynchronous JS & APIs",
+            status: "Backend Bridge",
+            items: [
+              { id: "tm-js-4a", text: "Event Loop & Microtask Queue" },
+              { id: "tm-js-4b", text: "Callbacks & Promises" },
+              { id: "tm-js-4c", text: "async / await" },
+              { id: "tm-js-4d", text: "fetch() GET / POST / PUT / DELETE" },
+              { id: "tm-js-4e", text: "Headers, Auth Tokens & CORS" },
+              { id: "tm-js-4f", text: "try / catch Error Handling" }
+            ]
+          },
+          {
+            id: "tm-js-5",
+            title: "Modules & Tooling",
+            status: "Pre-React",
+            items: [
+              { id: "tm-js-5a", text: "ES Modules (import / export)" },
+              { id: "tm-js-5b", text: "npm & package.json" },
+              { id: "tm-js-5c", text: "Vite Dev Server" },
+              { id: "tm-js-5d", text: "Chrome DevTools Debugging" }
+            ]
+          }
+        ]
+      },
+      "react": {
+        title: "React",
+        subtitle: "Clean, practical React skills to pair with your Java Spring Boot backend",
+        nodes: [
+          {
+            id: "tm-rc-1",
+            title: "Components & JSX",
+            status: "Foundations",
+            items: [
+              { id: "tm-rc-1a", text: "JSX Syntax & Expressions" },
+              { id: "tm-rc-1b", text: "Functional Components" },
+              { id: "tm-rc-1c", text: "Props & Children" },
+              { id: "tm-rc-1d", text: "Conditional Rendering" },
+              { id: "tm-rc-1e", text: "Lists & Unique Keys" }
+            ]
+          },
+          {
+            id: "tm-rc-2",
+            title: "State & Lifecycle Hooks",
+            status: "Core",
+            items: [
+              { id: "tm-rc-2a", text: "useState & Immutability" },
+              { id: "tm-rc-2b", text: "Controlled Forms & Inputs" },
+              { id: "tm-rc-2c", text: "useEffect & Dependency Array" },
+              { id: "tm-rc-2d", text: "useRef & Custom Hooks" },
+              { id: "tm-rc-2e", text: "Fetching Spring Boot APIs" }
+            ]
+          },
+          {
+            id: "tm-rc-3",
+            title: "Routing, Auth & State",
+            status: "Full-Stack",
+            items: [
+              { id: "tm-rc-3a", text: "React Router (Routes / Links)" },
+              { id: "tm-rc-3b", text: "Protected Auth Routes" },
+              { id: "tm-rc-3c", text: "Context API (AuthContext)" },
+              { id: "tm-rc-3d", text: "Axios / Fetch Interceptors" },
+              { id: "tm-rc-3e", text: "Loading & Error Boundaries" }
+            ]
+          }
+        ]
+      },
+      "core-java": {
+        title: "Core Java (Backend Track)",
+        subtitle: "Deep Java internals tested in every backend interview before Spring Boot",
+        nodes: [
+          {
+            id: "tm-jv-1",
+            title: "Java Basics",
+            status: "Done",
+            items: [
+              { id: "tm-jv-1a", text: "Data Types & Operators", done: true },
+              { id: "tm-jv-1b", text: "Control Flow & Loops", done: true },
+              { id: "tm-jv-1c", text: "Methods & Arrays", done: true }
+            ]
+          },
+          {
+            id: "tm-jv-2",
+            title: "OOP & Modern Java",
+            status: "Next",
+            items: [
+              { id: "tm-jv-2a", text: "Encapsulation & Inheritance" },
+              { id: "tm-jv-2b", text: "Polymorphism (Overload/Override)" },
+              { id: "tm-jv-2c", text: "Interfaces vs Abstract Classes" },
+              { id: "tm-jv-2d", text: "Records, Enums & Immutability" },
+              { id: "tm-jv-2e", text: "equals() & hashCode() Contract" }
+            ]
+          },
+          {
+            id: "tm-jv-3",
+            title: "Collections, Generics & Streams",
+            status: "Core",
+            items: [
+              { id: "tm-jv-3a", text: "ArrayList, LinkedList, HashSet" },
+              { id: "tm-jv-3b", text: "HashMap, TreeMap, LinkedHashMap" },
+              { id: "tm-jv-3c", text: "Generics & Wildcards" },
+              { id: "tm-jv-3d", text: "Comparable vs Comparator" },
+              { id: "tm-jv-3e", text: "Lambdas & Functional Interfaces" },
+              { id: "tm-jv-3f", text: "Stream API & Optional<T>" }
+            ]
+          },
+          {
+            id: "tm-jv-4",
+            title: "JVM, Exceptions & Concurrency",
+            status: "Interview Depth",
+            items: [
+              { id: "tm-jv-4a", text: "Checked vs Unchecked Exceptions" },
+              { id: "tm-jv-4b", text: "try-with-resources" },
+              { id: "tm-jv-4c", text: "JVM Heap vs Stack & GC" },
+              { id: "tm-jv-4d", text: "Threads, Runnable & synchronized" },
+              { id: "tm-jv-4e", text: "ExecutorService & Thread Pools" },
+              { id: "tm-jv-4f", text: "CompletableFuture & CountDownLatch" }
+            ]
+          }
+        ]
+      },
+      "spring-boot": {
+        title: "Spring Boot 3",
+        subtitle: "Your primary backend framework—target completion: June 2027",
+        nodes: [
+          {
+            id: "tm-sb-1",
+            title: "Web & Maven Foundations",
+            status: "Phase 1",
+            items: [
+              { id: "tm-sb-1a", text: "HTTP Methods & Status Codes" },
+              { id: "tm-sb-1b", text: "Maven (pom.xml) & Dependencies" },
+              { id: "tm-sb-1c", text: "Inversion of Control (IoC)" },
+              { id: "tm-sb-1d", text: "Dependency Injection & @Bean" },
+              { id: "tm-sb-1e", text: "Application Profiles (dev/prod)" }
+            ]
+          },
+          {
+            id: "tm-sb-2",
+            title: "REST API Architecture",
+            status: "Phase 2",
+            items: [
+              { id: "tm-sb-2a", text: "@RestController & Mapping" },
+              { id: "tm-sb-2b", text: "Service & Repository Layers" },
+              { id: "tm-sb-2c", text: "DTO Pattern & MapStruct" },
+              { id: "tm-sb-2d", text: "Jakarta Validation (@Valid)" },
+              { id: "tm-sb-2e", text: "@ControllerAdvice Error Handling" },
+              { id: "tm-sb-2f", text: "Swagger / OpenAPI Docs" }
+            ]
+          },
+          {
+            id: "tm-sb-3",
+            title: "Spring Data JPA & Hibernate",
+            status: "Phase 3",
+            items: [
+              { id: "tm-sb-3a", text: "@Entity & Primary Key Gen" },
+              { id: "tm-sb-3b", text: "@OneToMany / @ManyToMany" },
+              { id: "tm-sb-3c", text: "Lazy vs Eager Fetching" },
+              { id: "tm-sb-3d", text: "JPQL & Native @Query" },
+              { id: "tm-sb-3e", text: "Pagination & Sorting (Pageable)" },
+              { id: "tm-sb-3f", text: "N+1 Query Fix (JOIN FETCH)" },
+              { id: "tm-sb-3g", text: "@Transactional & @Version" }
+            ]
+          },
+          {
+            id: "tm-sb-4",
+            title: "Spring Security 6 (JWT & RBAC)",
+            status: "Phase 4",
+            items: [
+              { id: "tm-sb-4a", text: "SecurityFilterChain" },
+              { id: "tm-sb-4b", text: "BCrypt Password Hashing" },
+              { id: "tm-sb-4c", text: "OncePerRequestFilter" },
+              { id: "tm-sb-4d", text: "JWT Access & Refresh Tokens" },
+              { id: "tm-sb-4e", text: "Role-Based Access (@PreAuthorize)" },
+              { id: "tm-sb-4f", text: "CORS Configuration" }
+            ]
+          },
+          {
+            id: "tm-sb-5",
+            title: "Testing & Production Features",
+            status: "Phase 5",
+            items: [
+              { id: "tm-sb-5a", text: "JUnit 5 Unit Tests" },
+              { id: "tm-sb-5b", text: "Mockito (@Mock / @InjectMocks)" },
+              { id: "tm-sb-5c", text: "MockMvc Controller Tests" },
+              { id: "tm-sb-5d", text: "Spring Actuator & Health Checks" },
+              { id: "tm-sb-5e", text: "SLF4J Structured Logging" },
+              { id: "tm-sb-5f", text: "Async (@Async) & SseEmitter" }
+            ]
+          }
+        ]
+      },
+      "databases": {
+        title: "PostgreSQL & SQL",
+        subtitle: "Database modeling, query tuning, indexing, and locking internals",
+        nodes: [
+          {
+            id: "tm-db-1",
+            title: "SQL Query Mastery",
+            status: "Core",
+            items: [
+              { id: "tm-db-1a", text: "SELECT, WHERE, ORDER BY, LIMIT" },
+              { id: "tm-db-1b", text: "INNER, LEFT & SELF JOINs" },
+              { id: "tm-db-1c", text: "GROUP BY & HAVING" },
+              { id: "tm-db-1d", text: "Subqueries & CTEs (WITH)" },
+              { id: "tm-db-1e", text: "Window Functions (RANK, ROW_NUMBER)" }
+            ]
+          },
+          {
+            id: "tm-db-2",
+            title: "Schema Design & Constraints",
+            status: "Architecture",
+            items: [
+              { id: "tm-db-2a", text: "1NF, 2NF, 3NF Normalization" },
+              { id: "tm-db-2b", text: "Primary, Foreign & Unique Keys" },
+              { id: "tm-db-2c", text: "Junction Tables (M:N)" },
+              { id: "tm-db-2d", text: "Flyway / Liquibase Migrations" }
+            ]
+          },
+          {
+            id: "tm-db-3",
+            title: "Indexing, ACID & Locking",
+            status: "Deep Depth",
+            items: [
+              { id: "tm-db-3a", text: "B-Tree & Composite Indexes" },
+              { id: "tm-db-3b", text: "EXPLAIN ANALYZE Query Plans" },
+              { id: "tm-db-3c", text: "ACID Properties" },
+              { id: "tm-db-3d", text: "Isolation Levels (Read Committed -> Serializable)" },
+              { id: "tm-db-3e", text: "Optimistic vs Pessimistic Locking" }
+            ]
+          }
+        ]
+      },
+      "sys-devops": {
+        title: "Redis, Docker & System Design",
+        subtitle: "The production multiplier that turns local code into deployable systems",
+        nodes: [
+          {
+            id: "tm-sd-1",
+            title: "Redis Caching & Data Structures",
+            status: "Backend Speed",
+            items: [
+              { id: "tm-sd-1a", text: "Strings, Hashes, Lists, Sorted Sets" },
+              { id: "tm-sd-1b", text: "Cache-Aside Pattern & TTL" },
+              { id: "tm-sd-1c", text: "Cache Invalidation Strategies" },
+              { id: "tm-sd-1d", text: "Atomic SET NX PX Locks" },
+              { id: "tm-sd-1e", text: "Lua Scripts & Rate Limiting" }
+            ]
+          },
+          {
+            id: "tm-sd-2",
+            title: "Git, Docker & CI/CD",
+            status: "DevOps",
+            items: [
+              { id: "tm-sd-2a", text: "Git Branching, Merge & Rebase" },
+              { id: "tm-sd-2b", text: "Multi-Stage Java Dockerfiles" },
+              { id: "tm-sd-2c", text: "Docker Compose (App + PG + Redis)" },
+              { id: "tm-sd-2d", text: "GitHub Actions CI/CD" },
+              { id: "tm-sd-2e", text: "Cloud Hosting (Render / Railway / AWS)" }
+            ]
+          },
+          {
+            id: "tm-sd-3",
+            title: "LLD & System Design Basics",
+            status: "Interview Finisher",
+            items: [
+              { id: "tm-sd-3a", text: "SOLID Principles" },
+              { id: "tm-sd-3b", text: "Singleton, Factory, Builder, Strategy" },
+              { id: "tm-sd-3c", text: "Load Balancers & Horizontal Scaling" },
+              { id: "tm-sd-3d", text: "Message Queues (RabbitMQ / Kafka)" },
+              { id: "tm-sd-3e", text: "Idempotency Keys & Outbox Pattern" },
+              { id: "tm-sd-3f", text: "Webhooks, SSE & gRPC Basics" }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 1. ROADMAP DATA MODEL (Pre-calibrated to User's Current Progress)
+    // =========================================================================
+    const INITIAL_ROADMAP = [
+      // -------------------- TRACK 1: DSA IN JAVA --------------------
+      {
+        id: "dsa-arrays-bsearch",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "1. Arrays, Two Pointers & Binary Search (Completed Baseline)",
+        badge: "Completed Baseline",
+        estHours: 28,
+        priority: "Must-Have for OAs",
+        whyItMatters: "Arrays and Binary Search make up ~35% of Online Assessment (OA) coding questions for internships. Since you finished these, keep revising Search-on-Answer patterns!",
+        subtopics: [
+          { id: "dsa-arr-1", title: "1D & 2D Array Traversal & Complexity", difficulty: "Easy", done: true, concepts: "Time/Space Complexity O(N), matrix row/col/spiral traversal", practice: "Spiral Matrix, Rotate Image" },
+          { id: "dsa-arr-1b", title: "Prefix Sum & Difference Array", difficulty: "Easy", done: true, concepts: "Precomputing cumulative sums for O(1) range queries", practice: "Range Sum Query, Product of Array Except Self" },
+          { id: "dsa-arr-2", title: "Two Pointers Pattern", difficulty: "Medium", done: true, concepts: "Opposite-end and same-direction pointers on sorted arrays", practice: "Two Sum II, 3Sum, Container With Most Water" },
+          { id: "dsa-arr-2b", title: "Sliding Window (Fixed & Variable Size)", difficulty: "Medium", done: true, concepts: "Expanding right pointer, shrinking left pointer on constraint", practice: "Longest Substring Without Repeating Characters, Max Sum Subarray of Size K" },
+          { id: "dsa-arr-3", title: "Kadane's Algorithm", difficulty: "Medium", done: true, concepts: "Maximum subarray sum in O(N) time and O(1) space", practice: "Maximum Subarray, Maximum Circular Subarray" },
+          { id: "dsa-arr-3b", title: "Dutch National Flag & Moore's Voting", difficulty: "Medium", done: true, concepts: "3-way partitioning (0s, 1s, 2s) and O(1) space majority vote", practice: "Sort Colors, Majority Element I & II" },
+          { id: "dsa-bs-1", title: "Classic Binary Search & Rotated Sorted Arrays", difficulty: "Easy", done: true, concepts: "Mid overflow prevention, lower_bound / upper_bound, pivot detection", practice: "Search in Rotated Sorted Array, Find Minimum in Rotated Sorted Array" },
+          { id: "dsa-bs-2", title: "Binary Search on Answer (Monotonic Search Space)", difficulty: "Medium", done: true, concepts: "Predicate function check(mid), min-of-max / max-of-min", practice: "Koko Eating Bananas, Allocate Minimum Pages, Aggressive Cows" }
+        ]
+      },
+      {
+        id: "dsa-recursion-backtracking",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "2. Recursion & Backtracking (Your Current Focus)",
+        badge: "In Progress Now",
+        estHours: 24,
+        priority: "Critical Foundation for Trees & DP",
+        whyItMatters: "Recursion is the backbone of Trees, Graphs, and Dynamic Programming. Master how the Java Call Stack pushes and pops stack frames and how to draw recursion trees.",
+        subtopics: [
+          { id: "dsa-rec-1", title: "Call Stack Mechanics & Base Cases", difficulty: "Easy", done: false, concepts: "Stack frame memory, stack overflow, base condition design", practice: "Factorial, Fibonacci, Print 1 to N / N to 1" },
+          { id: "dsa-rec-1b", title: "Head vs Tail Recursion & Recurrence Relations", difficulty: "Easy", done: false, concepts: "Work before vs after recursive call, O(log N) divide-and-conquer", practice: "Pow(x, n) in O(log n), Reverse a Stack using Recursion" },
+          { id: "dsa-rec-2", title: "Pick / Don't-Pick Pattern (Subsets & Subsequences)", difficulty: "Medium", done: false, concepts: "Binary decision tree generating 2^N states, handling duplicates", practice: "Subsets I & II, Count Subsequences with Sum K" },
+          { id: "dsa-rec-2b", title: "Combination Sum & Target Pruning", difficulty: "Medium", done: false, concepts: "Unlimited vs single pick, sorting + skipping duplicate branches", practice: "Combination Sum I, II & III, Generate Parentheses" },
+          { id: "dsa-rec-3", title: "Permutations (Visited Array vs In-Place Swapping)", difficulty: "Medium", done: false, concepts: "N! branching factor, swapping indices vs boolean[] used", practice: "Permutations I & II, Letter Combinations of a Phone Number" },
+          { id: "dsa-rec-3b", title: "String Partitioning & Recursion on Strings", difficulty: "Medium", done: false, concepts: "Prefix-cut recursion, palindrome check + backtracking", practice: "Palindrome Partitioning, Restore IP Addresses" },
+          { id: "dsa-rec-4", title: "Grid Backtracking (4-Directional DFS + Rollback)", difficulty: "Medium", done: false, concepts: "Choose -> Explore -> Unchoose, visited matrix rollback", practice: "Word Search, Rat in a Maze, Unique Paths III" },
+          { id: "dsa-rec-4b", title: "Constraint Backtracking (N-Queens & Sudoku)", difficulty: "Hard", done: false, concepts: "Row/col/diagonal hashing for O(1) validity checks", practice: "N-Queens, Sudoku Solver, M-Coloring Problem" }
+        ]
+      },
+      {
+        id: "dsa-hashing-strings",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "3. Strings, Hashing & Bit Manipulation",
+        badge: "Up Next in DSA",
+        estHours: 20,
+        priority: "High Frequency in Interviews",
+        whyItMatters: "HashMap and HashSet turn O(N^2) brute-force solutions into O(N) optimal solutions. Interviewers also love asking how Java's HashMap handles collisions internally.",
+        subtopics: [
+          { id: "dsa-hash-1", title: "Java String Pool, Immutability & StringBuilder", difficulty: "Easy", done: false, concepts: "Heap String Pool, == vs .equals(), O(1) amortized StringBuilder", practice: "Reverse Words in a String, Longest Common Prefix" },
+          { id: "dsa-hash-1b", title: "Character Frequency Arrays & Anagrams", difficulty: "Easy", done: false, concepts: "int[26] / int[128] counting vs sorting strings", practice: "Valid Anagram, Group Anagrams, Isomorphic Strings" },
+          { id: "dsa-hash-1c", title: "String Palindromes & Pattern Matching (KMP / Rabin-Karp)", difficulty: "Medium", done: false, concepts: "Expand-around-center O(N^2), LPS array for KMP", practice: "Longest Palindromic Substring, Find the Index of First Occurrence" },
+          { id: "dsa-hash-2", title: "HashMap & HashSet Lookup Patterns", difficulty: "Easy", done: false, concepts: "O(1) average lookup, frequency maps, set intersection", practice: "Two Sum, Longest Consecutive Sequence, Top K Frequent Elements" },
+          { id: "dsa-hash-2b", title: "Prefix Sum + HashMap Pattern", difficulty: "Medium", done: false, concepts: "Storing running prefix sums/remainders to find subarrays in O(N)", practice: "Subarray Sum Equals K, Contiguous Array, Subarray Sums Divisible by K" },
+          { id: "dsa-hash-3", title: "Internal Working of Java HashMap", difficulty: "Medium", done: false, concepts: "hashCode() & equals() contract, buckets, TREEIFY_THRESHOLD = 8, Load Factor 0.75", practice: "Design HashMap from scratch in Java" },
+          { id: "dsa-bit-1", title: "Bit Manipulation (XOR, Bitmasks & Power of 2)", difficulty: "Medium", done: false, concepts: "AND/OR/XOR properties, n & (n-1), bitmask subset generation", practice: "Single Number I/II/III, Counting Bits, Subsets via Bitmask" }
+        ]
+      },
+      {
+        id: "dsa-linkedlist-stack-queue",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "4. Linked Lists, Stacks, Queues & Monotonic Structures",
+        badge: "Core DSA",
+        estHours: 24,
+        priority: "Must-Have for OAs & LLD",
+        whyItMatters: "Pointer manipulation in Linked Lists and Monotonic Stacks are top technical interview favorites—and LRU Cache (Doubly Linked List + HashMap) is asked in both DSA and Backend rounds!",
+        subtopics: [
+          { id: "dsa-ll-1", title: "Singly & Doubly Linked List Operations", difficulty: "Easy", done: false, concepts: "Node pointers, dummy head node technique, insertion/deletion", practice: "Remove Nth Node From End, Delete Node in a Linked List" },
+          { id: "dsa-ll-1b", title: "Fast & Slow Pointers (Floyd's Cycle Detection)", difficulty: "Easy", done: false, concepts: "Finding middle node, detecting cycle & cycle entry point", practice: "Middle of Linked List, Linked List Cycle I & II, Palindrome Linked List" },
+          { id: "dsa-ll-2", title: "In-Place Reversal & K-Group Reversal", difficulty: "Medium", done: false, concepts: "prev/curr/next pointer dance, iterative vs recursive reversal", practice: "Reverse Linked List, Reverse Nodes in k-Group" },
+          { id: "dsa-ll-2b", title: "Merge, Sort & Clone Linked Lists", difficulty: "Medium", done: false, concepts: "Merge sort on LL, interleaving random pointers", practice: "Merge Two Sorted Lists, Sort List, Copy List with Random Pointer" },
+          { id: "dsa-ll-3", title: "LRU & LFU Cache Implementation", difficulty: "Hard", done: false, concepts: "Doubly Linked List + HashMap for O(1) get() and put()", practice: "LRU Cache (LeetCode 146), LFU Cache (LeetCode 460)" },
+          { id: "dsa-sq-1", title: "Stack & Queue using ArrayDeque in Java", difficulty: "Easy", done: false, concepts: "Why ArrayDeque beats legacy Stack, circular array queues", practice: "Valid Parentheses, Min Stack, Implement Queue using Stacks" },
+          { id: "dsa-sq-2", title: "Monotonic Stack Pattern", difficulty: "Medium", done: false, concepts: "Maintaining increasing/decreasing stack for Next Greater/Smaller", practice: "Next Greater Element, Daily Temperatures, Largest Rectangle in Histogram" },
+          { id: "dsa-sq-3", title: "Monotonic Deque & Sliding Window Maximum", difficulty: "Hard", done: false, concepts: "Double-ended queue storing useful candidate indices in O(N)", practice: "Sliding Window Maximum, Shortest Subarray with Sum at Least K" }
+        ]
+      },
+      {
+        id: "dsa-trees-heaps",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "5. Binary Trees, BSTs & PriorityQueues (Heaps)",
+        badge: "Core DSA",
+        estHours: 30,
+        priority: "High Frequency in OAs",
+        whyItMatters: "Once you finish Recursion, Trees will click naturally! Tree traversals (DFS/BFS) and PriorityQueue (Top-K elements) appear in almost every product company OA.",
+        subtopics: [
+          { id: "dsa-tr-0", title: "Tree Representation, Recursion Basics & Height/Size", difficulty: "Easy", done: false, concepts: "TreeNode class, null base cases, subproblem return values", practice: "Maximum Depth of Binary Tree, Invert Binary Tree, Same Tree" },
+          { id: "dsa-tr-1", title: "DFS Traversals (Preorder, Inorder, Postorder — Recursive & Iterative)", difficulty: "Easy", done: false, concepts: "Recursion stack vs explicit Stack traversal, Morris O(1) space intro", practice: "Binary Tree Inorder/Preorder/Postorder Traversal" },
+          { id: "dsa-tr-1b", title: "BFS Level Order, Zigzag & Vertical Order Traversal", difficulty: "Medium", done: false, concepts: "Queue level-size loop, TreeMap (col, row) coordinates", practice: "Level Order Traversal, Zigzag Level Order, Vertical Order Traversal" },
+          { id: "dsa-tr-1c", title: "Tree Views (Left, Right, Top, Bottom) & Boundary Traversal", difficulty: "Medium", done: false, concepts: "First/last node per level or vertical column", practice: "Binary Tree Right Side View, Top View, Boundary of Binary Tree" },
+          { id: "dsa-tr-2", title: "Diameter, Balanced Tree & Symmetric/Subtree Checks", difficulty: "Medium", done: false, concepts: "Bottom-up O(N) height calculation avoiding O(N^2) recomputation", practice: "Diameter of Binary Tree, Balanced Binary Tree, Subtree of Another Tree" },
+          { id: "dsa-tr-2b", title: "Lowest Common Ancestor (LCA) & Distance-K / Burning Tree BFS", difficulty: "Hard", done: false, concepts: "Ancestor bubbling, building parent pointers map for upward BFS", practice: "Lowest Common Ancestor, All Nodes Distance K in Binary Tree, Amount of Time to Infect" },
+          { id: "dsa-tr-2c", title: "Path Sum Patterns (Root-to-Leaf & Any-to-Any Max Path)", difficulty: "Medium", done: false, concepts: "Passing running sum down vs returning max single-branch gain up", practice: "Path Sum I/II/III, Binary Tree Maximum Path Sum" },
+          { id: "dsa-tr-2d", title: "Construct, Serialize & Flatten Binary Tree", difficulty: "Hard", done: false, concepts: "Preorder+Inorder HashMap indexing, BFS level-order serialization", practice: "Construct Binary Tree from Preorder & Inorder, Serialize & Deserialize, Flatten to LL" },
+          { id: "dsa-tr-3", title: "BST Core Operations (Search, Insert, Delete & Validate BST)", difficulty: "Medium", done: false, concepts: "Min/max range bounds [low, high], deleting node with 2 children", practice: "Validate Binary Search Tree, Delete Node in a BST, Insert into a BST" },
+          { id: "dsa-tr-3b", title: "BST Order Statistics (Kth Smallest, Inorder Successor, LCA of BST)", difficulty: "Medium", done: false, concepts: "Inorder sorted property, BSTIterator with O(H) stack space", practice: "Kth Smallest Element in a BST, BST Iterator, Lowest Common Ancestor of BST" },
+          { id: "dsa-hp-1", title: "Heaps & Java PriorityQueue (Top-K, K-Way Merge & Two-Heap Median)", difficulty: "Medium", done: false, concepts: "Min-Heap vs Max-Heap, custom Comparator, balancing two heaps", practice: "Kth Largest Element, Merge K Sorted Lists, Find Median from Data Stream" }
+        ]
+      },
+      {
+        id: "dsa-graphs-dp",
+        phase: "Phase 1: Core Java & DSA Foundations",
+        track: "dsa",
+        trackLabel: "DSA in Java",
+        title: "6. Graphs, Greedy & Dynamic Programming (OA Finisher)",
+        badge: "Advanced DSA",
+        estHours: 42,
+        priority: "Top Product Company Differentiator",
+        whyItMatters: "Graphs (BFS/DFS, Dijkstra, Topological Sort) and DP (Memoization -> Tabulation) directly convert your Recursion skills into solving hard OA problems.",
+        subtopics: [
+          { id: "dsa-gr-1", title: "Graph Representations (Adjacency List/Matrix) & Connected Components", difficulty: "Easy", done: false, concepts: "Building List<List<Integer>>, visited[], counting components", practice: "Number of Islands, Number of Provinces, Clone Graph" },
+          { id: "dsa-gr-1a", title: "BFS & DFS Traversal Patterns + Bipartite Graph Coloring", difficulty: "Medium", done: false, concepts: "2-coloring with 0/1 states, Flood Fill & island perimeter", practice: "Is Graph Bipartite?, Flood Fill, Surrounded Regions" },
+          { id: "dsa-gr-1b", title: "Multi-Source BFS & Unweighted Grid Shortest Path", difficulty: "Medium", done: false, concepts: "Pushing all sources into Queue at t=0 for simultaneous wave expansion", practice: "Rotting Oranges, 01 Matrix, Word Ladder" },
+          { id: "dsa-gr-2", title: "Cycle Detection (Undirected BFS/DFS & Directed 3-Color DFS)", difficulty: "Medium", done: false, concepts: "Parent tracking in undirected vs pathVisited[] in directed", practice: "Detect Cycle in Undirected/Directed Graph, Find Eventual Safe States" },
+          { id: "dsa-gr-2b", title: "Topological Sort (Kahn's BFS Algorithm & DFS Stack)", difficulty: "Medium", done: false, concepts: "Indegree[] array, DAG dependency ordering, cycle detection via topo count", practice: "Course Schedule I & II, Alien Dictionary" },
+          { id: "dsa-gr-3", title: "Shortest Paths: Dijkstra's Algorithm (PriorityQueue)", difficulty: "Hard", done: false, concepts: "Min-heap (dist, node) edge relaxation on non-negative weights", practice: "Network Delay Time, Path With Minimum Effort, Swim in Rising Water" },
+          { id: "dsa-gr-3a", title: "Bellman-Ford & Floyd-Warshall (Negative Weights & K-Stops)", difficulty: "Hard", done: false, concepts: "V-1 relaxations, negative cycle detection, all-pairs O(V^3) matrix", practice: "Cheapest Flights Within K Stops, Find the City With Smallest Neighbors" },
+          { id: "dsa-gr-3b", title: "Disjoint Set Union (Union-Find with Path Compression & Rank)", difficulty: "Hard", done: false, concepts: "find() path compression + unionBySize() in O(alpha(N))", practice: "Accounts Merge, Redundant Connection, Number of Operations to Connect Network" },
+          { id: "dsa-gr-3c", title: "Minimum Spanning Tree (Kruskal's & Prim's Algorithm)", difficulty: "Hard", done: false, concepts: "Sorting edges + DSU (Kruskal) vs Min-Heap cut edges (Prim)", practice: "Min Cost to Connect All Points, Connecting Cities With Minimum Cost" },
+          { id: "dsa-gdy-1", title: "Greedy Algorithms (Interval Scheduling, Merge & Jump Game)", difficulty: "Medium", done: false, concepts: "Sorting by end time, greedy choice proof, furthest reach", practice: "Merge Intervals, Non-overlapping Intervals, Jump Game I & II, Gas Station" },
+          { id: "dsa-dp-1", title: "1D Dynamic Programming (Memoization -> Tabulation -> Space Opt)", difficulty: "Medium", done: false, concepts: "Converting recursion to dp[], overlapping subproblems, O(1) rolling vars", practice: "Climbing Stairs, House Robber I & II, Coin Change, Decode Ways" },
+          { id: "dsa-dp-2", title: "Subsequence & Knapsack DP (0/1 Knapsack, Unbounded & Subset Sum)", difficulty: "Hard", done: false, concepts: "Pick/Not-Pick 2D table dp[idx][target], 1D reverse-loop space optimization", practice: "Partition Equal Subset Sum, Target Sum, Coin Change II, Rod Cutting" },
+          { id: "dsa-dp-3", title: "String, Grid & LIS Dynamic Programming", difficulty: "Hard", done: false, concepts: "Grid transitions, LCS/Edit Distance matching vs mismatching, Binary Search LIS", practice: "Unique Paths I & II, Longest Common Subsequence, Edit Distance, Longest Increasing Subsequence" }
+        ]
+      },
+
+      // -------------------- TRACK 2: FRONTEND (HTML/CSS/JS/REACT) --------------------
+      {
+        id: "fe-html-css",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "HTML5, CSS3 & Tailwind CSS (Completed Baseline)",
+        badge: "Completed Baseline",
+        estHours: 14,
+        priority: "Completed",
+        whyItMatters: "You already know HTML & CSS! That gives you everything you need to structure semantic pages and style layouts while you focus on JavaScript and Backend.",
+        subtopics: [
+          { id: "fe-hc-1", title: "Semantic HTML5 Tags & Document Structure", difficulty: "Easy", done: true, concepts: "header, main, section, article, nav, footer", practice: "Clean semantic page structure" },
+          { id: "fe-hc-1b", title: "HTML Forms, Input Types & Native Validation", difficulty: "Easy", done: true, concepts: "form, label, required, pattern, aria-label", practice: "Accessible signup & contact forms" },
+          { id: "fe-hc-2", title: "CSS Box Model, Positioning & Specificity", difficulty: "Easy", done: true, concepts: "margin/padding/border, relative/absolute/sticky/fixed", practice: "Sticky navbar & modal overlays" },
+          { id: "fe-hc-2b", title: "Flexbox, CSS Grid & Responsive Media Queries", difficulty: "Easy", done: true, concepts: "Mobile-first breakpoints, flex-wrap, grid-template-columns", practice: "Responsive dashboard shell & card grid" },
+          { id: "fe-hc-3", title: "Tailwind CSS Utility Workflow", difficulty: "Easy", done: false, concepts: "Utility classes, responsive prefixes (sm:, md:, lg:), spacing & colors", practice: "Style your full-stack frontend dashboards 5x faster" }
+        ]
+      },
+      {
+        id: "fe-js-fundamentals",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "JavaScript Fundamentals (Scope, Functions & Closures)",
+        badge: "Starting Now",
+        estHours: 10,
+        priority: "Core JS Foundation",
+        whyItMatters: "Understanding how JavaScript handles scope, hoisting, this, and closures prevents 80% of weird bugs and prepares you for JS frontend interviews.",
+        subtopics: [
+          { id: "fe-js-1", title: "Variables (let, const, var) & Block Scope", difficulty: "Easy", done: false, concepts: "Block vs function scope, Temporal Dead Zone, immutability of const", practice: "Refactor var snippets to let/const" },
+          { id: "fe-js-1a", title: "Data Types, Type Coercion & Equality (=== vs ==)", difficulty: "Easy", done: false, concepts: "Primitives vs references, truthy/falsy values, strict equality", practice: "Predict output on tricky coercion cases" },
+          { id: "fe-js-1b", title: "Hoisting & Execution Context", difficulty: "Medium", done: false, concepts: "Creation vs execution phase, function declarations vs expressions", practice: "Trace call stack & hoisting order" },
+          { id: "fe-js-1c", title: "Functions, Arrow Functions & Lexical 'this'", difficulty: "Easy", done: false, concepts: "Default params, implicit return, how arrow functions bind 'this'", practice: "Write clean arrow helper functions" },
+          { id: "fe-js-1d", title: "Higher-Order Functions & Callbacks", difficulty: "Medium", done: false, concepts: "Passing functions as arguments, returning functions", practice: "Implement a custom myFilter() / myMap() helper" },
+          { id: "fe-js-1e", title: "Closures & Private State", difficulty: "Medium", done: false, concepts: "Lexical environment retention, factory functions, debounce/throttle", practice: "Build a debounced search input using closures" }
+        ]
+      },
+      {
+        id: "fe-js-structures",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "JavaScript Arrays, Objects, ES6+ & Modules",
+        badge: "Core JS",
+        estHours: 10,
+        priority: "Used Every Day in React & APIs",
+        whyItMatters: "Since you already know Arrays in Java, JS Array methods (map, filter, reduce) and Object destructuring will make manipulating JSON API responses effortless.",
+        subtopics: [
+          { id: "fe-js-2", title: "Array Functional Methods (map, filter, reduce)", difficulty: "Easy", done: false, concepts: "Immutable transforms, chaining filter().map(), aggregating with reduce()", practice: "Transform a list of API orders into category totals" },
+          { id: "fe-js-2a", title: "Array Search & Sort (find, findIndex, some, every, sort)", difficulty: "Easy", done: false, concepts: "Comparator function (a, b) => a - b, checking conditions", practice: "Sort & filter multi-attribute product tables" },
+          { id: "fe-js-2b", title: "Objects, Destructuring & Spread/Rest (...)", difficulty: "Easy", done: false, concepts: "Object.keys/values/entries, cloning without mutating, renaming props", practice: "Cleanly extract nested fields from JSON payloads" },
+          { id: "fe-js-2c", title: "Optional Chaining (?.), Nullish Coalescing (??) & Template Literals", difficulty: "Easy", done: false, concepts: "Safe nested property access, default fallbacks without falsy bugs", practice: "Safely render partial API responses" },
+          { id: "fe-js-2d", title: "Set, Map & JSON (parse / stringify)", difficulty: "Easy", done: false, concepts: "Deduplicating arrays with new Set(), serializing objects to JSON", practice: "Persist and restore app state as JSON" },
+          { id: "fe-js-2e", title: "ES Modules (import / export) & Bundlers (Vite)", difficulty: "Easy", done: false, concepts: "Named vs default exports, splitting JS into clean files", practice: "Organize an app into api.js, state.js, and ui.js" }
+        ]
+      },
+      {
+        id: "fe-js-dom",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "DOM Manipulation, Events & Browser Storage",
+        badge: "Interactive UI",
+        estHours: 10,
+        priority: "Build Real Browser Apps",
+        whyItMatters: "This is how you turn static HTML/CSS pages into interactive web apps like your Roadmap & AlgoScope visualizer.",
+        subtopics: [
+          { id: "fe-js-3", title: "DOM Selection (querySelector, querySelectorAll)", difficulty: "Easy", done: false, concepts: "CSS selectors in JS, NodeList vs Array, traversing parent/closest", practice: "Target dynamic cards and form inputs" },
+          { id: "fe-js-3a", title: "Creating, Updating & Removing DOM Elements", difficulty: "Easy", done: false, concepts: "createElement, appendChild, textContent vs innerHTML, XSS safety", practice: "Render dynamic lists from JS arrays" },
+          { id: "fe-js-3b", title: "classList, Inline Styles & Data Attributes (data-*)", difficulty: "Easy", done: false, concepts: "toggle/add/remove classes, reading element.dataset.id", practice: "Build tabs, accordions, and dark/light toggles" },
+          { id: "fe-js-3c", title: "Event Listeners, Form Submit & preventDefault()", difficulty: "Easy", done: false, concepts: "click, input, change, submit, keydown events", practice: "Build live search and validated forms" },
+          { id: "fe-js-3d", title: "Event Bubbling, Capturing & Event Delegation", difficulty: "Medium", done: false, concepts: "One parent listener handling 100 child buttons via e.target.closest()", practice: "Wire dynamic delete/check buttons without re-attaching listeners" },
+          { id: "fe-js-3e", title: "Timers (setTimeout / setInterval) & LocalStorage", difficulty: "Easy", done: false, concepts: "Clearing intervals, wrapping localStorage in try/catch", practice: "Build a Pomodoro study timer with saved session logs" }
+        ]
+      },
+      {
+        id: "fe-js-async",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "Asynchronous JavaScript & Fetch REST APIs",
+        badge: "Backend Bridge",
+        estHours: 12,
+        priority: "Essential Full-Stack Link",
+        whyItMatters: "Every full-stack app relies on async JavaScript to send HTTP requests to your Spring Boot backend without freezing the browser.",
+        subtopics: [
+          { id: "fe-js-4", title: "JS Runtime: Call Stack, Web APIs, Callback & Microtask Queues", difficulty: "Medium", done: false, concepts: "How the Event Loop prioritizes Promises over setTimeout", practice: "Trace async execution order in JS" },
+          { id: "fe-js-4a", title: "Promises (.then, .catch, .finally & Promise.all)", difficulty: "Medium", done: false, concepts: "Pending/Fulfilled/Rejected states, parallel requests with Promise.all()", practice: "Fetch user profile and repos concurrently" },
+          { id: "fe-js-4b", title: "async / await & Structured try / catch Error Handling", difficulty: "Easy", done: false, concepts: "Writing readable sequential/parallel async code, handling network failures", practice: "Show loading spinners and retry banners on error" },
+          { id: "fe-js-4c", title: "Fetch API: GET, POST, PUT, DELETE & JSON Payloads", difficulty: "Medium", done: false, concepts: "method, headers: {'Content-Type': 'application/json'}, JSON.stringify(body)", practice: "Send CRUD requests to a REST API" },
+          { id: "fe-js-4d", title: "Auth Headers (Bearer JWT), Query Params & CORS", difficulty: "Medium", done: false, concepts: "URLSearchParams, Authorization header, understanding browser CORS errors", practice: "Consume a JWT-protected API from the browser" },
+          { id: "fe-js-4e", title: "AbortController & Request Debouncing", difficulty: "Medium", done: false, concepts: "Canceling stale search requests when typing fast", practice: "Build a fast autocomplete search bar" }
+        ]
+      },
+      {
+        id: "fe-react-core",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "React Core (Components, Props, State & Forms)",
+        badge: "Full-Stack UI Layer",
+        estHours: 14,
+        priority: "High Demand in Full-Stack Roles",
+        whyItMatters: "React lets you build clean, maintainable frontends for your Spring Boot backends instead of wrangling giant vanilla JS DOM strings.",
+        subtopics: [
+          { id: "fe-rc-1", title: "Vite Setup, JSX & Functional Components", difficulty: "Easy", done: false, concepts: "Project structure, JSX rules, modular component files", practice: "Scaffold a Vite + React + Tailwind app" },
+          { id: "fe-rc-1b", title: "Props, Children & Component Composition", difficulty: "Easy", done: false, concepts: "Passing data & callbacks down, reusable Card/Modal wrappers", practice: "Build reusable UI primitives" },
+          { id: "fe-rc-1c", title: "Conditional Rendering, Lists & Unique Keys", difficulty: "Easy", done: false, concepts: "Ternary & && rendering, why array index keys break state", practice: "Build a dynamic filterable table" },
+          { id: "fe-rc-2", title: "useState & Immutable State Updates", difficulty: "Medium", done: false, concepts: "Updating objects/arrays with spread, lifting state up", practice: "Manage multi-filter dashboard state" },
+          { id: "fe-rc-2a", title: "Controlled Forms & Client-Side Validation", difficulty: "Medium", done: false, concepts: "Binding input values, field errors, disabling submit while loading", practice: "Build Login, Register, and Create Ticket forms" }
+        ]
+      },
+      {
+        id: "fe-react-fullstack",
+        phase: "Phase 2: Frontend Engineering",
+        track: "frontend",
+        trackLabel: "Frontend",
+        title: "React Full-Stack (Hooks, Router, Auth & API Integration)",
+        badge: "Full-Stack UI Layer",
+        estHours: 14,
+        priority: "Connects UI to Spring Boot",
+        whyItMatters: "Learn how to wire React Router, global auth state, and Axios/Fetch interceptors directly to your Spring Boot JWT endpoints.",
+        subtopics: [
+          { id: "fe-rc-2b", title: "useEffect, API Fetching & Cleanup (AbortController)", difficulty: "Medium", done: false, concepts: "Dependency array rules, avoiding infinite re-render loops", practice: "Load paginated data from Spring Boot on mount/filter change" },
+          { id: "fe-rc-2c", title: "useRef & Custom Reusable Hooks (useFetch, useDebounce)", difficulty: "Medium", done: false, concepts: "Extracting shared logic out of components", practice: "Write a custom useDebounce() hook for search" },
+          { id: "fe-rc-3", title: "Context API (AuthContext) & Global User State", difficulty: "Medium", done: false, concepts: "Sharing logged-in user & JWT token without prop drilling", practice: "Manage login/logout state across navbar and pages" },
+          { id: "fe-rc-3b", title: "React Router & Protected Auth Routes", difficulty: "Medium", done: false, concepts: "BrowserRouter, Routes, useNavigate, redirecting unauthenticated users", practice: "Guard /dashboard and /admin routes by role" },
+          { id: "fe-rc-3c", title: "Axios / Fetch Interceptors & Error/Loading States", difficulty: "Medium", done: false, concepts: "Auto-attaching Authorization: Bearer <jwt>, handling 401 token expiry", practice: "Refresh expired tokens or redirect to /login cleanly" }
+        ]
+      },
+
+      // -------------------- TRACK 3: JAVA & SPRING BOOT BACKEND --------------------
+      {
+        id: "be-core-java-oop",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Core Java & OOP Foundations",
+        badge: "Core Backend Pillar",
+        estHours: 10,
+        priority: "Mandatory for Java Interviews",
+        whyItMatters: "Clean Object-Oriented modeling in Java (Interfaces, Records, immutability, equals/hashCode) is the foundation of Spring Boot services and LLD rounds.",
+        subtopics: [
+          { id: "be-jv-1", title: "Java Basics (Syntax, Loops, Methods, Arrays) (Completed Baseline)", difficulty: "Easy", done: true, concepts: "Primitive types, control flow, methods, basic classes", practice: "Completed!" },
+          { id: "be-jv-2", title: "4 Pillars of OOP & Composition over Inheritance", difficulty: "Easy", done: false, concepts: "Encapsulation, Inheritance, Compile vs Runtime Polymorphism, Abstraction", practice: "Design clean domain models without deep inheritance trees" },
+          { id: "be-jv-2b", title: "Interfaces, Abstract Classes & Default Methods", difficulty: "Easy", done: false, concepts: "Multiple interface implementation, programming to interfaces", practice: "Model a PaymentProcessor interface with UPI/Card implementations" },
+          { id: "be-jv-2c", title: "Java 17+ Records, Enums, final & Immutability", difficulty: "Easy", done: false, concepts: "Immutable DTOs with record, rich Enums with fields/methods", practice: "Replace boilerplate DTOs with Java Records" },
+          { id: "be-jv-2d", title: "Object Class, equals(), hashCode() & toString() Contract", difficulty: "Medium", done: false, concepts: "Why overriding equals() requires overriding hashCode() for HashMap/HashSet", practice: "Debug a HashSet duplicate bug caused by missing hashCode()" }
+        ]
+      },
+      {
+        id: "be-java-collections-streams",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Java Collections, Generics, Lambdas & Streams",
+        badge: "Core Backend Pillar",
+        estHours: 12,
+        priority: "Tested in Every Java Round",
+        whyItMatters: "Backend engineers transform lists of database records constantly using Collections, Comparators, Streams, and Optional<T>.",
+        subtopics: [
+          { id: "be-jv-3", title: "List, Set & Queue Implementations (ArrayList, LinkedList, HashSet, ArrayDeque)", difficulty: "Medium", done: false, concepts: "Time complexities, resizing internals, fail-fast ConcurrentModificationException", practice: "Choose optimal structures for 10 backend scenarios" },
+          { id: "be-jv-3a", title: "Map Implementations (HashMap, LinkedHashMap, TreeMap, ConcurrentHashMap)", difficulty: "Medium", done: false, concepts: "Ordering guarantees, thread-safe segment/CAS locking in ConcurrentHashMap", practice: "Build a thread-safe in-memory cache with ConcurrentHashMap" },
+          { id: "be-jv-3b", title: "Generics, Bounded Types & Wildcards (<T>, ? extends, ? super)", difficulty: "Medium", done: false, concepts: "Compile-time type safety, PECS rule, generic ApiResponse<T> wrappers", practice: "Write a generic ApiResponse<T> and PageResponse<T>" },
+          { id: "be-jv-3c", title: "Comparable vs Comparator & Multi-Field Sorting", difficulty: "Easy", done: false, concepts: "Natural ordering vs Comparator.comparing().thenComparing()", practice: "Sort orders by priority, then createdAt descending" },
+          { id: "be-jv-4", title: "Functional Interfaces & Lambda Expressions", difficulty: "Medium", done: false, concepts: "Predicate, Function, Consumer, Supplier, method references (::)", practice: "Pass custom validation predicates cleanly" },
+          { id: "be-jv-4a", title: "Stream API (filter, map, flatMap, collect, groupingBy)", difficulty: "Medium", done: false, concepts: "Lazy intermediate ops vs terminal ops, Collectors.groupingBy/toMap", practice: "Aggregate transaction totals by currency using Streams" },
+          { id: "be-jv-4b", title: "Optional<T> Best Practices", difficulty: "Easy", done: false, concepts: "orElse vs orElseGet vs orElseThrow, avoiding Optional.get()", practice: "Handle repository findById() results cleanly" }
+        ]
+      },
+      {
+        id: "be-java-jvm-concurrency",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "JVM Internals, Exceptions & Multithreading",
+        badge: "Interview Depth",
+        estHours: 12,
+        priority: "Separates Strong Interns",
+        whyItMatters: "Understanding JVM Heap vs Stack, Garbage Collection, and Java Concurrency (ExecutorService, CompletableFuture) is what makes interviewers confident you can debug production backends.",
+        subtopics: [
+          { id: "be-jv-4c", title: "Checked vs Unchecked Exceptions & try-with-resources", difficulty: "Easy", done: false, concepts: "RuntimeException hierarchy, AutoCloseable, custom domain exceptions", practice: "Build custom InsufficientFundsException & ResourceNotFoundException" },
+          { id: "be-jv-5", title: "JVM Architecture (ClassLoader, Heap vs Stack, Metaspace & GC)", difficulty: "Hard", done: false, concepts: "Young/Old Gen, Stop-The-World pauses, OutOfMemoryError causes", practice: "Explain where local variables, objects, and static fields live" },
+          { id: "be-jv-5a", title: "Threads, Runnable, Callable & Thread Lifecycle", difficulty: "Medium", done: false, concepts: "NEW -> RUNNABLE -> BLOCKED/WAITING -> TERMINATED, race conditions", practice: "Reproduce a counter race condition across 10 threads" },
+          { id: "be-jv-5b", title: "Synchronization, volatile, AtomicInteger & Locks", difficulty: "Hard", done: false, concepts: "Visibility vs atomicity, ReentrantLock, deadlock conditions", practice: "Fix race conditions using synchronized and AtomicLong" },
+          { id: "be-jv-5c", title: "ExecutorService, Thread Pools & CompletableFuture", difficulty: "Hard", done: false, concepts: "Fixed/Cached pools, Future, CompletableFuture.supplyAsync/allOf", practice: "Run parallel tasks and stress-test endpoints with CountDownLatch" }
+        ]
+      },
+      {
+        id: "be-spring-core",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "HTTP, Maven & Spring Boot Core (IoC, DI & Config)",
+        badge: "Core Backend Pillar",
+        estHours: 12,
+        priority: "Your #1 Internship Skill",
+        whyItMatters: "Before writing endpoints, master HTTP semantics, Maven dependency management, and how Spring Boot's Inversion of Control container wires your application together.",
+        subtopics: [
+          { id: "be-sb-1", title: "HTTP/HTTPS Protocol, Methods, Idempotency & Status Codes", difficulty: "Easy", done: false, concepts: "GET/POST/PUT/PATCH/DELETE, 200/201/204/400/401/403/404/409/429/500", practice: "Inspect request/response headers in Chrome DevTools & Postman" },
+          { id: "be-sb-1b", title: "Maven Build Lifecycle, pom.xml & Spring Initializr", difficulty: "Easy", done: false, concepts: "Starters, clean/test/package, fat JAR & embedded Tomcat", practice: "Bootstrap a Spring Boot 3 project via start.spring.io" },
+          { id: "be-sb-2", title: "Inversion of Control (IoC), ApplicationContext & Beans", difficulty: "Medium", done: false, concepts: "@Component, @Service, @Repository, @Configuration, @Bean", practice: "Trace how Spring creates and wires Beans at startup" },
+          { id: "be-sb-2a", title: "Dependency Injection (Constructor vs Field) & Bean Scopes", difficulty: "Medium", done: false, concepts: "Why Constructor Injection wins, Singleton vs Prototype, @Qualifier/@Primary", practice: "Inject multiple implementations of a PaymentService cleanly" },
+          { id: "be-sb-2b", title: "Configuration (application.yml, @Value, @ConfigurationProperties & Profiles)", difficulty: "Easy", done: false, concepts: "Type-safe config binding, dev/test/prod Spring Profiles, env secrets", practice: "Configure environment-specific DB URLs with Spring Profiles" }
+        ]
+      },
+      {
+        id: "be-spring-rest",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Spring Boot REST APIs (Controllers, DTOs, Filters & Clients)",
+        badge: "Core Backend Pillar",
+        estHours: 18,
+        priority: "Your #1 Internship Skill",
+        whyItMatters: "This is your day-to-day backend craft: building clean, validated, observable REST APIs that talk to clients and external services reliably.",
+        subtopics: [
+          { id: "be-sb-3", title: "REST Controllers, PathVariable, RequestParam & RequestBody", difficulty: "Easy", done: false, concepts: "@RestController, @RequestMapping, ResponseEntity<T>, Jackson JSON", practice: "Build full CRUD REST endpoints with clean URI design" },
+          { id: "be-sb-3b", title: "DTO Pattern, Record DTOs & Jakarta Bean Validation (@Valid)", difficulty: "Medium", done: false, concepts: "Separating Entities from Request/Response DTOs, @NotBlank, @Email, @Min", practice: "Enforce strict payload validation before hitting the Service layer" },
+          { id: "be-sb-4", title: "Global Exception Handling (@RestControllerAdvice & ProblemDetail)", difficulty: "Medium", done: false, concepts: "@ExceptionHandler, RFC 7807 ProblemDetail / custom ApiError JSON", practice: "Return clean, uniform 400/404/409 JSON errors across all endpoints" },
+          { id: "be-sb-4a", title: "Servlet Filters, HandlerInterceptors & MDC Request Tracing", difficulty: "Medium", done: false, concepts: "Filter vs Interceptor lifecycle, SLF4J MDC correlationId per request", practice: "Log request duration and trace IDs for every incoming API call" },
+          { id: "be-sb-4b", title: "Calling External APIs (RestClient / WebClient, Timeouts & Retries)", difficulty: "Medium", done: false, concepts: "Spring 6 RestClient, connection/read timeouts, handling 4xx/5xx", practice: "Call an external payment/GitHub API with proper timeouts and error handling" },
+          { id: "be-sb-4c", title: "Scheduled Jobs (@Scheduled), @Async, File Uploads & SSE", difficulty: "Medium", done: false, concepts: "Cron jobs for expired holds, MultipartFile, SseEmitter streaming", practice: "Build a scheduled cleanup job and live SSE status stream" }
+        ]
+      },
+      {
+        id: "be-jpa-hibernate",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Spring Data JPA, Hibernate ORM & Transaction Management",
+        badge: "Core Backend Pillar",
+        estHours: 24,
+        priority: "High Interview Depth",
+        whyItMatters: "Knowing how to map Java classes to SQL tables—and avoiding performance traps like the N+1 Query Problem—immediately separates strong backend interns from beginners.",
+        subtopics: [
+          { id: "be-jpa-1", title: "JPA Entities, Primary Keys & Column Mapping", difficulty: "Easy", done: false, concepts: "@Entity, @Table, @Id, @GeneratedValue(IDENTITY/UUID), @CreationTimestamp", practice: "Map Java classes to PostgreSQL tables cleanly" },
+          { id: "be-jpa-1b", title: "Entity Relationships (@OneToOne, @OneToMany, @ManyToOne, @ManyToMany)", difficulty: "Medium", done: false, concepts: "Owning side vs inverse side (mappedBy), @JoinColumn, junction tables", practice: "Model Users, Workspaces, Tickets & Comments" },
+          { id: "be-jpa-1c", title: "CascadeType & FetchType (LAZY vs EAGER)", difficulty: "Medium", done: false, concepts: "Why EAGER causes performance bugs, LazyInitializationException", practice: "Default all @*ToMany and @ManyToOne associations to LAZY" },
+          { id: "be-jpa-2", title: "JpaRepository, Derived Queries & Custom @Query (JPQL / Native)", difficulty: "Medium", done: false, concepts: "findBy..., JPQL object queries vs Native SQL, @Modifying", practice: "Write custom aggregate and filter queries in Repositories" },
+          { id: "be-jpa-2b", title: "Pagination, Sorting & Dynamic Filtering (Specifications)", difficulty: "Medium", done: false, concepts: "Pageable, Page<T>, PageRequest.of(), JPA Criteria/Specification", practice: "Build a multi-filter, paginated search endpoint" },
+          { id: "be-jpa-3", title: "Persistence Context, Dirty Checking & N+1 Query Problem", difficulty: "Hard", done: false, concepts: "First-level cache, fixing N+1 using JOIN FETCH or @EntityGraph", practice: "Enable hibernate.show_sql and optimize an N+1 endpoint into 1 query" },
+          { id: "be-jpa-3b", title: "@Transactional, Propagation, Isolation & Optimistic Locking (@Version)", difficulty: "Hard", done: false, concepts: "Rollback rules, @Version optimistic concurrency, PESSIMISTIC_WRITE", practice: "Prevent race conditions in wallet transfers and seat bookings" }
+        ]
+      },
+      {
+        id: "be-spring-security",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Spring Security 6 (JWT, OAuth2 & RBAC)",
+        badge: "Production Readiness",
+        estHours: 16,
+        priority: "Huge Resume Booster",
+        whyItMatters: "Every production backend needs stateless JWT authentication, secure password hashing, and Role-Based Access Control.",
+        subtopics: [
+          { id: "be-sec-1", title: "Spring Security Filter Chain & Stateless Session Policy", difficulty: "Medium", done: false, concepts: "SecurityFilterChain bean, SessionCreationPolicy.STATELESS, CSRF", practice: "Configure public vs protected route rules in SecurityConfig" },
+          { id: "be-sec-1b", title: "Password Hashing (BCrypt), UserDetailsService & AuthManager", difficulty: "Medium", done: false, concepts: "PasswordEncoder, AuthenticationManager, DaoAuthenticationProvider", practice: "Implement /api/auth/register and /api/auth/login with BCrypt" },
+          { id: "be-sec-2", title: "JWT Access Tokens, Signing & OncePerRequestFilter", difficulty: "Hard", done: false, concepts: "JJWT library, verifying signatures, populating SecurityContextHolder", practice: "Authenticate every API request via Authorization: Bearer <token>" },
+          { id: "be-sec-2b", title: "Refresh Token Rotation & Role-Based Access Control (@PreAuthorize)", difficulty: "Hard", done: false, concepts: "Short-lived access tokens + DB/Redis refresh tokens, ADMIN vs USER roles", practice: "Protect admin-only routes with @PreAuthorize('hasRole(ADMIN)')" },
+          { id: "be-sec-2c", title: "CORS Configuration & OAuth2 Login Basics", difficulty: "Medium", done: false, concepts: "CorsConfigurationSource for React frontend, Google OAuth2 flow", practice: "Connect React on localhost:5173 to Spring Boot without CORS errors" }
+        ]
+      },
+      {
+        id: "be-testing-observability",
+        phase: "Phase 3: Backend Engineering Mastery",
+        track: "backend",
+        trackLabel: "Java & Spring Boot",
+        title: "Testing, Docs & Observability (JUnit 5, Mockito, Swagger)",
+        badge: "Production Readiness",
+        estHours: 12,
+        priority: "Makes Repos Look Professional",
+        whyItMatters: "Adding automated unit/integration tests, Swagger UI, and Actuator health checks shows you build software like a real team engineer.",
+        subtopics: [
+          { id: "be-sec-3", title: "Unit Testing Service Layer with JUnit 5 & Mockito", difficulty: "Medium", done: false, concepts: "@ExtendWith(MockitoExtension.class), @Mock, @InjectMocks, when().thenReturn()", practice: "Write 15+ unit tests covering happy paths and edge-case exceptions" },
+          { id: "be-sec-3b", title: "Controller Integration Testing (MockMvc) & Concurrency Tests", difficulty: "Hard", done: false, concepts: "@WebMvcTest, MockMvc JSON assertions, Testcontainers / CountDownLatch", practice: "Test HTTP status codes and multi-threaded race conditions" },
+          { id: "be-sec-4", title: "Interactive API Docs with OpenAPI / Swagger UI", difficulty: "Easy", done: false, concepts: "springdoc-openapi, @SecurityScheme for Bearer JWT testing in browser", practice: "Expose /swagger-ui.html so recruiters can test your API in 1 click" },
+          { id: "be-sec-4b", title: "Spring Boot Actuator, Health Probes & Metrics", difficulty: "Easy", done: false, concepts: "/actuator/health, liveness/readiness probes, Micrometer metrics", practice: "Expose health checks for Docker Compose & cloud hosting" }
+        ]
+      },
+
+      // -------------------- TRACK 4: DATABASES, DOCKER & SYSTEM DESIGN --------------------
+      {
+        id: "db-sql-queries",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "SQL Query Mastery (Joins, CTEs & Window Functions)",
+        badge: "Backend Core",
+        estHours: 12,
+        priority: "Asked in 90% of Backend Interviews",
+        whyItMatters: "Writing clean, fast SQL queries (especially JOINs, GROUP BY, CTEs, and Window Functions) is tested in almost every backend technical screen.",
+        subtopics: [
+          { id: "db-sql-1", title: "SQL Joins (INNER, LEFT, RIGHT, FULL, SELF) & Set Operations", difficulty: "Easy", done: false, concepts: "Joining normalized tables, UNION vs UNION ALL, NULL handling", practice: "Solve 15 SQL join problems on LeetCode / HackerRank" },
+          { id: "db-sql-1b", title: "Aggregations (GROUP BY, HAVING), Subqueries & CTEs (WITH)", difficulty: "Medium", done: false, concepts: "SQL execution order (FROM -> WHERE -> GROUP BY -> HAVING -> SELECT), CTEs", practice: "Write cohort & revenue aggregation queries" },
+          { id: "db-sql-1c", title: "Window Functions (ROW_NUMBER, RANK, DENSE_RANK, LAG/LEAD)", difficulty: "Medium", done: false, concepts: "OVER (PARTITION BY ... ORDER BY ...), running totals, Top-N per group", practice: "Find Top 3 highest-paid employees per department" },
+          { id: "db-sql-1d", title: "JSONB Queries & Full-Text Search in PostgreSQL", difficulty: "Medium", done: false, concepts: "->, ->>, @> operators, storing flexible metadata alongside relational columns", practice: "Query JSONB event payloads in PostgreSQL" }
+        ]
+      },
+      {
+        id: "db-postgres-internals",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "PostgreSQL Internals (Schema, Indexing, EXPLAIN & ACID)",
+        badge: "Deep Engineering",
+        estHours: 16,
+        priority: "Where Competition Drops Off",
+        whyItMatters: "Understanding B-Tree/GIN indexes, EXPLAIN ANALYZE, MVCC isolation levels, and row locking is what separates top backend interns from CRUD-only applicants.",
+        subtopics: [
+          { id: "db-sql-2", title: "Schema Design, Normalization (1NF, 2NF, 3NF) & Constraints", difficulty: "Medium", done: false, concepts: "Eliminating redundancy, CHECK constraints, ON DELETE CASCADE/RESTRICT", practice: "Design ER diagram for FinTech Ledger & Ticketing systems" },
+          { id: "db-sql-2b", title: "Database Migrations with Flyway / Liquibase", difficulty: "Easy", done: false, concepts: "Versioned SQL migration scripts (V1__init.sql), never using ddl-auto=update in prod", practice: "Manage all PostgreSQL schema changes via Flyway in Spring Boot" },
+          { id: "db-sql-3", title: "B-Tree Indexing, Composite Indexes & Leftmost Prefix Rule", difficulty: "Medium", done: false, concepts: "Clustered vs Non-clustered index, column order in composite index", practice: "Pick optimal indexes for multi-column WHERE + ORDER BY queries" },
+          { id: "db-sql-3a", title: "Partial, Covering (INCLUDE) & GIN / pgvector Indexes", difficulty: "Hard", done: false, concepts: "Indexing only active rows (WHERE status='OPEN'), JSONB & vector HNSW indexes", practice: "Create a partial index for fast pending-job polling" },
+          { id: "db-sql-3b", title: "EXPLAIN ANALYZE & Query Performance Tuning", difficulty: "Hard", done: false, concepts: "Seq Scan vs Index Scan vs Index-Only Scan, keyset/cursor vs OFFSET pagination", practice: "Run EXPLAIN ANALYZE in PostgreSQL before and after adding an index" },
+          { id: "db-sql-4", title: "ACID Properties, PostgreSQL MVCC & Isolation Levels", difficulty: "Hard", done: false, concepts: "Snapshot isolation, Dirty/Non-Repeatable/Phantom Reads, Repeatable Read vs Serializable", practice: "Trace concurrent transaction visibility in PostgreSQL" },
+          { id: "db-sql-4b", title: "Row Locking (SELECT ... FOR UPDATE), Deadlocks & HikariCP Pooling", difficulty: "Hard", done: false, concepts: "SKIP LOCKED for job queues, ordered locking to prevent deadlocks, pool sizing", practice: "Prevent double-booking under 100 concurrent threads" }
+        ]
+      },
+      {
+        id: "db-redis",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "Redis Caching, Distributed Locks & Rate Limiting",
+        badge: "Modern Backend Stack",
+        estHours: 10,
+        priority: "Standout Portfolio Multiplier",
+        whyItMatters: "Redis powers sub-5ms caching, atomic seat holds, leaderboards, and API rate limiting in almost every modern backend.",
+        subtopics: [
+          { id: "db-rd-1", title: "Redis Data Structures (Strings, Hashes, Lists, Sets, Sorted Sets)", difficulty: "Easy", done: false, concepts: "In-memory O(1) ops, ZADD/ZREVRANGE leaderboards, TTL expiration", practice: "Build a real-time leaderboard using Redis Sorted Sets" },
+          { id: "db-rd-1b", title: "Caching Patterns (Cache-Aside, Write-Through) & Invalidation", difficulty: "Medium", done: false, concepts: "Cache hit/miss, cache stampede, @Cacheable vs RedisTemplate", practice: "Cache hot database lookups in Redis with TTL" },
+          { id: "db-rd-1c", title: "Distributed Locks (SET NX PX) & Atomic Lua Rate Limiting", difficulty: "Hard", done: false, concepts: "Token Bucket / Sliding Window Lua scripts, race-free throttling", practice: "Limit API clients to 20 req/min with HTTP 429 headers" },
+          { id: "db-rd-1d", title: "Redis Pub/Sub & Streams for Lightweight Job Queues", difficulty: "Medium", done: false, concepts: "Decoupling async tasks and real-time notifications", practice: "Push background code-execution jobs through a Redis queue" }
+        ]
+      },
+      {
+        id: "devops-git-docker",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "Git Workflow, Docker & Cloud Deployment",
+        badge: "Modern Backend Stack",
+        estHours: 12,
+        priority: "Gets Your Projects Tested Live",
+        whyItMatters: "A GitHub repo that starts with `docker compose up` and has a live deployed URL gets 5x more interview callbacks than code that only runs on your laptop.",
+        subtopics: [
+          { id: "db-rd-2", title: "Git Branching, Pull Requests, Rebase & Architecture READMEs", difficulty: "Easy", done: false, concepts: "Feature branches, resolving merge conflicts, Mermaid diagrams in README", practice: "Add system architecture diagram & API table to every GitHub repo" },
+          { id: "db-rd-3", title: "Dockerfiles & Multi-Stage Java Builds", difficulty: "Medium", done: false, concepts: "Maven builder stage -> slim JRE runtime image, .dockerignore", practice: "Shrink Spring Boot Docker image size under 250MB" },
+          { id: "db-rd-3b", title: "Docker Compose (Spring Boot + PostgreSQL + Redis)", difficulty: "Medium", done: false, concepts: "Service networking, healthchecks, persistent volumes, .env files", practice: "Write a docker-compose.yml that boots your full stack in one command" },
+          { id: "db-rd-4", title: "GitHub Actions CI/CD & Cloud Hosting (Render / Railway / AWS)", difficulty: "Medium", done: false, concepts: "Automated Maven test pipeline on push, env secrets, live URLs", practice: "Deploy your Full-Stack app with a public live URL for your resume" }
+        ]
+      },
+      {
+        id: "sys-lld",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "Low-Level Design (SOLID, Patterns & Machine Coding)",
+        badge: "Interview Finisher",
+        estHours: 14,
+        priority: "Crucial for Machine Coding Rounds",
+        whyItMatters: "Many off-campus backend internships include a Machine Coding / Low-Level Design (LLD) round (e.g., Design Parking Lot or Splitwise in clean Java).",
+        subtopics: [
+          { id: "sys-1", title: "SOLID Principles, DRY, KISS & Clean Code in Java", difficulty: "Medium", done: false, concepts: "Single Responsibility, Open/Closed, Liskov, Interface Segregation, Dependency Inversion", practice: "Refactor a monolithic class into clean SOLID interfaces" },
+          { id: "sys-2", title: "Creational Patterns (Thread-Safe Singleton, Factory, Builder)", difficulty: "Medium", done: false, concepts: "Double-checked locking, Factory dispatch, @Builder pattern", practice: "Implement NotificationFactory (Email/SMS/Push)" },
+          { id: "sys-2b", title: "Behavioral & Structural Patterns (Strategy, Observer, Decorator)", difficulty: "Medium", done: false, concepts: "Swapping pricing/payment rules at runtime without if-else chains", practice: "Implement dynamic surge pricing using Strategy Pattern" },
+          { id: "sys-2c", title: "Classic LLD Machine Coding (Parking Lot / Splitwise / Elevator)", difficulty: "Hard", done: false, concepts: "90-min clean modular Java code with extensible interfaces", practice: "Code Parking Lot & Splitwise LLD end-to-end in Java" }
+        ]
+      },
+      {
+        id: "sys-hld",
+        phase: "Phase 4: Databases, Caching, DevOps & System Design",
+        track: "db-sys",
+        trackLabel: "DBs, Docker & System Design",
+        title: "System Design Fundamentals (Scaling, Queues & Reliability)",
+        badge: "Interview Finisher",
+        estHours: 12,
+        priority: "Defend Your Projects in Interviews",
+        whyItMatters: "Even for internships, interviewers ask how your project scales, why you used a queue, and how you prevent duplicate requests or data loss.",
+        subtopics: [
+          { id: "sys-3", title: "Load Balancers, Reverse Proxies (Nginx) & Horizontal Scaling", difficulty: "Medium", done: false, concepts: "Stateless servers, Round Robin vs Least Connections, Consistent Hashing", practice: "Explain how your Spring Boot app scales from 1 to 10 instances" },
+          { id: "sys-3b", title: "Async Message Queues (RabbitMQ / Kafka) & Dead-Letter Queues", difficulty: "Hard", done: false, concepts: "Producer/Consumer decoupling, retries, exponential backoff, DLQ", practice: "Decouple email/webhook sending from main HTTP threads" },
+          { id: "sys-3c", title: "Idempotency Keys, Transactional Outbox & Webhooks", difficulty: "Hard", done: false, concepts: "Exactly-once payment semantics, DB+Queue consistency, HMAC signatures", practice: "Defend LedgerCore & SentinelGate architecture in mock interviews" },
+          { id: "sys-3d", title: "gRPC, WebSockets & Server-Sent Events (SSE) Basics", difficulty: "Medium", done: false, concepts: "When to pick REST vs gRPC vs WebSockets vs SSE", practice: "Explain why CodeJudge uses SSE for live test verdicts" }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. PORTFOLIO PROJECTS DATA MODEL (6 Elite Stand-Out Projects)
+    // =========================================================================
+    const PROJECTS_DATA = [
+      {
+        id: "proj-1",
+        category: "ai-fullstack",
+        tier: "Project 1 • Build Now With HTML/CSS/JS (Weeks 2–3)",
+        difficultyBadge: "Stand-Out JS + DSA Visualizer",
+        title: "AlgoScope — Interactive Recursion Call-Stack & Backtracking Visualizer",
+        replaceNote: "Replaces generic To-Do Lists & Calculators",
+        stack: ["JavaScript (ES6+)", "HTML5 Canvas / SVG", "Async Generators (yield)", "Tailwind CSS", "LocalStorage"],
+        whyRecruitersCare: "Instead of building a forgettable To-Do app while learning JS, you build an interactive algorithm execution engine that visually animates your exact DSA topics: Recursion Call-Stack frames pushing/popping, N-Queens backtracking branch pruning, and Binary Search range shrinking.",
+        architectureFlow: "User Code / Input -> JS Generator Function (`function* solveNQueens()`) -> Yields State Snapshot per Frame -> RequestAnimationFrame / Step Scrubber -> Renders Live Call-Stack Tree + Memory Frame Inspector",
+        schema: "In-Memory & LocalStorage State: `executionFrames[] { frameId, fnName, args, localVars, activeLine, callDepth }`, `savedPresets[] { algorithm, inputMatrix, speedMs }`",
+        interviewDefense: "Q: How did you pause and step backward through a recursive function in JavaScript? A: I used ES6 Generator Functions (`function*` and `yield`) to emit an immutable snapshot of the call stack and board state at each recursive call and backtrack step, storing snapshots in an array so the user can scrub forward or backward in O(1) time.",
+        milestones: [
+          { id: "p1-m1", text: "Implement a JavaScript Generator (`function*`) that yields call-stack snapshots for Recursion, Subsets & N-Queens" },
+          { id: "p1-m2", text: "Build Play, Pause, Step-Forward, Step-Back, and Speed Slider controls using DOM Event Listeners" },
+          { id: "p1-m3", text: "Render a live visual Call-Stack Frame tower + recursion tree showing active vs pruned branches" },
+          { id: "p1-m4", text: "Add an execution benchmark panel comparing Brute-Force vs Binary Search / Memoized runtimes" }
+        ],
+        resumeBullet: "Engineered an interactive algorithm and recursion call-stack visualizer in Vanilla JavaScript (ES6+) using Generator functions (`yield`) for deterministic time-travel debugging, step-by-step N-Queens backtracking pruning, and real-time complexity benchmarking."
+      },
+      {
+        id: "proj-2",
+        category: "infra",
+        tier: "Project 2 • Core Backend Infrastructure (Month 2)",
+        difficultyBadge: "Production Infrastructure",
+        title: "SentinelGate — Distributed API Rate-Limiter & Webhook Delivery Engine",
+        replaceNote: "Replaces basic CRUD APIs & plain URL Shorteners",
+        stack: ["Java 17", "Spring Boot 3", "Redis (Atomic Lua Scripts)", "PostgreSQL", "Spring Scheduler", "Docker Compose"],
+        whyRecruitersCare: "Every payment and SaaS company (Razorpay, Stripe, GitHub, Twilio) relies on rate limiters and reliable webhook delivery. Building atomic Redis Lua Token-Bucket rate limiting + exponential backoff webhook retries with a Dead-Letter Queue (DLQ) proves you think like a production backend engineer.",
+        architectureFlow: "Incoming HTTP Request -> Spring `OncePerRequestFilter` -> Redis Atomic Lua Token-Bucket Check (<2ms) -> Event Publisher -> Async Webhook Dispatcher -> HMAC-SHA256 Sign -> Retry Queue (1m, 5m, 30m) -> Dead-Letter Queue (DLQ)",
+        schema: "PostgreSQL: `webhook_endpoints (id, tenant_id, target_url, secret_key, is_active)` • `webhook_deliveries (id, event_id, status: PENDING|DELIVERED|FAILED_DLQ, attempt_count, next_retry_at, response_code)` • Redis: `rl:bucket:{apiKey}`",
+        interviewDefense: "Q: Why use a Redis Lua script for rate limiting instead of `GET` then `DECR` in Java? A: Separate `GET` and `DECR` calls create a race condition under concurrent traffic where multiple threads read the same remaining quota. A Redis Lua script executes atomically on the single-threaded Redis event loop, guaranteeing zero race conditions.",
+        milestones: [
+          { id: "p2-m1", text: "Write an atomic Redis Lua script for Token-Bucket & Sliding-Window rate limiting inside a Spring Boot Filter" },
+          { id: "p2-m2", text: "Build the Webhook Dispatcher with `HMAC-SHA256` payload signing so receivers can verify authenticity" },
+          { id: "p2-m3", text: "Implement Exponential Backoff + Jitter retries (`2^attempt` sec) and move exhausted events to a Dead-Letter Queue (DLQ)" },
+          { id: "p2-m4", text: "Add a React/HTML live observability dashboard + `docker-compose.yml` spinning up Spring Boot, Postgres & Redis" }
+        ],
+        resumeBullet: "Built a distributed API rate-limiter and fault-tolerant webhook delivery engine in Java, Spring Boot, Redis, and PostgreSQL, utilizing atomic Redis Lua scripts for race-free token-bucket throttling and HMAC-signed exponential-backoff retries with a Dead-Letter Queue."
+      },
+      {
+        id: "proj-3",
+        category: "fintech",
+        tier: "Project 3 • FinTech Backend Flagship (Month 2–3)",
+        difficultyBadge: "FinTech Gold Standard",
+        title: "LedgerCore — Double-Entry FinTech Wallet, Idempotent P2P Transfer & Audit Engine",
+        replaceNote: "Replaces naive `balance = balance - amount` bank apps",
+        stack: ["Java 17", "Spring Boot 3", "Spring Data JPA", "PostgreSQL (SERIALIZABLE / Locking)", "Spring Security 6 (JWT)", "JUnit 5"],
+        whyRecruitersCare: "Real financial systems NEVER just overwrite a user's balance column—they use an immutable Double-Entry Ledger (every transfer writes a DEBIT row and a CREDIT row that sum to zero) plus Idempotency Keys so a flaky mobile network never charges a user twice. FinTech interviewers love this project.",
+        architectureFlow: "POST `/api/v1/transfers` (with `Idempotency-Key` header) -> JWT Auth Filter -> Idempotency Lock Check -> Acquire Ordered Pessimistic Row Locks (`SELECT ... FOR UPDATE` sorted by `account_id` to prevent deadlocks) -> Write Immutable DEBIT & CREDIT Ledger Entries -> Commit ACID Transaction",
+        schema: "PostgreSQL: `accounts (id, user_id, currency, cached_balance, version)` • `journal_entries (id, tx_reference, idempotency_key UNIQUE, created_at)` • `ledger_postings (id, journal_id, account_id, direction: DEBIT|CREDIT, amount_paise BIGINT CHECK > 0)`",
+        interviewDefense: "Q: How do you prevent a database deadlock when User A transfers money to User B at the exact same millisecond User B transfers to User A? A: I always acquire pessimistic row locks in deterministic ascending order of `account_id` (`Math.min(idA, idB)` first, then `Math.max(idA, idB)`), which mathematically eliminates circular wait conditions.",
+        milestones: [
+          { id: "p3-m1", text: "Model immutable Double-Entry `journal_entries` & `ledger_postings` in PostgreSQL using integer minor units (paise/cents, never floats!)" },
+          { id: "p3-m2", text: "Implement `Idempotency-Key` middleware that caches and returns the exact prior response on duplicate network retries" },
+          { id: "p3-m3", text: "Enforce deadlock-free P2P transfers using ordered `PESSIMISTIC_WRITE` locks and `@Transactional(isolation = READ_COMMITTED)`" },
+          { id: "p3-m4", text: "Build an automated nightly Reconciliation Job that verifies `SUM(credits) - SUM(debits) == cached_balance` across all accounts" }
+        ],
+        resumeBullet: "Architected an ACID-compliant double-entry FinTech ledger and P2P payment API in Java, Spring Boot, and PostgreSQL, preventing duplicate charges via Idempotency-Key middleware and eliminating deadlocks using deterministically ordered pessimistic row locking."
+      },
+      {
+        id: "proj-4",
+        category: "fintech",
+        tier: "Project 4 • High-Concurrency Full-Stack System (Month 3–4)",
+        difficultyBadge: "100-Thread Concurrency Proof",
+        title: "FlashForge — High-Concurrency Flash-Sale & Seat Reservation Engine",
+        replaceNote: "Replaces standard Movie/Event Booking CRUD apps",
+        stack: ["Java 17", "Spring Boot 3", "PostgreSQL (@Version Optimistic Locking)", "Redis Distributed Locks", "React + Tailwind", "JUnit Concurrency"],
+        whyRecruitersCare: "Anyone can build a movie booking form. Very few interns can prove with an automated 100-thread `CountDownLatch` test that when 100 users click 'Book Seat A1' at the exact same millisecond, 1 succeeds and 99 fail gracefully in <15ms with zero double-bookings.",
+        architectureFlow: "React Seat Map UI -> POST `/api/v1/reservations/hold` -> Redis `SET seat:{id} {userId} NX PX 600000` (10-min atomic hold) -> Checkout Webhook -> JPA `@Version` Optimistic Lock Update + Transactional Outbox Event -> Live Seat Status Broadcast",
+        schema: "PostgreSQL: `events`, `seats (id, event_id, seat_code, status: AVAILABLE|HELD|BOOKED, version INT)` • `outbox_events (id, aggregate_id, payload JSONB, processed BOOLEAN)` • Redis Hold Key: `hold:event:{eId}:seat:{sId}` (TTL 600s)",
+        interviewDefense: "Q: When do you choose Optimistic Locking (`@Version`) vs Pessimistic Locking (`SELECT FOR UPDATE`)? A: Optimistic locking avoids holding DB row locks during read-heavy browsing and detects conflicts at commit time via version numbers; for extreme flash-sale hot spots, fronting the DB with a Redis atomic `SET NX PX` hold absorbs 99% of duplicate traffic before it ever hits PostgreSQL.",
+        milestones: [
+          { id: "p4-m1", text: "Implement seat reservation with JPA `@Version` Optimistic Locking + Redis `SET NX PX` 10-minute atomic seat holds" },
+          { id: "p4-m2", text: "Build a scheduled hold-expiration sweeper + Transactional Outbox table for reliable ticket confirmation emails" },
+          { id: "p4-m3", text: "Create an interactive React seat-selection matrix that shows real-time AVAILABLE / HELD / BOOKED states" },
+          { id: "p4-m4", text: "Write a JUnit 5 `ExecutorService` + `CountDownLatch(100)` load test proving 0 double-bookings under 100 simultaneous threads" }
+        ],
+        resumeBullet: "Engineered a high-concurrency event seat reservation platform using Spring Boot, PostgreSQL, Redis, and React, combining Redis atomic TTL holds with JPA Optimistic Locking (`@Version`) to guarantee zero double-bookings across 100-thread concurrent stress tests."
+      },
+      {
+        id: "proj-5",
+        category: "infra",
+        tier: "Project 5 • Distributed Systems & Async Queues (Month 4)",
+        difficultyBadge: "Elite Systems Project",
+        title: "CodeJudge — Sandboxed Multi-Language Online Code Judge (LeetCode-Lite)",
+        replaceNote: "Shows mastery of Async Queues, Docker Sandboxing & SSE",
+        stack: ["Java 17", "Spring Boot 3", "Redis Queue / RabbitMQ", "Docker Engine API / ProcessBuilder", "Server-Sent Events (SSE)", "React"],
+        whyRecruitersCare: "An Online Code Judge immediately catches every software engineer's eye because every interviewer uses LeetCode/HackerRank! It proves you know why long-running tasks (compiling & running untrusted code) must be decoupled from HTTP threads using an Asynchronous Job Queue and streamed back via Server-Sent Events (SSE).",
+        architectureFlow: "React Code Editor -> POST `/api/submissions` (returns `202 Accepted` + `submissionId`) -> Push Job to Redis/RabbitMQ Queue -> Worker Pool Spawns Ephemeral Docker Sandbox (`--cpus=0.5 --memory=128m --network=none`) -> Runs Test Cases -> Streams Verdict (`AC`, `TLE`, `MLE`, `CE`) via SSE",
+        schema: "PostgreSQL: `problems (id, slug, time_limit_ms, memory_limit_kb)` • `test_cases (id, problem_id, input_text, expected_output, is_hidden)` • `submissions (id, user_id, language, source_code, status, exec_time_ms, memory_kb)`",
+        interviewDefense: "Q: Why return HTTP `202 Accepted` and use a message queue instead of executing the user's Java code directly inside the Controller thread? A: Compiling and running code takes 1–5 seconds; doing it synchronously would exhaust Tomcat's thread pool under 200 concurrent submissions. A queue decouples ingestion from execution and lets workers scale independently.",
+        milestones: [
+          { id: "p5-m1", text: "Design asynchronous submission ingestion returning HTTP `202 Accepted` and pushing jobs to a Redis/RabbitMQ worker queue" },
+          { id: "p5-m2", text: "Build an isolated execution worker enforcing strict timeouts (`Time Limit Exceeded`) and memory caps (`--memory=128m`)" },
+          { id: "p5-m3", text: "Stream live state transitions (`QUEUED -> COMPILING -> RUNNING TEST 4/10 -> ACCEPTED`) to React using Server-Sent Events (`SseEmitter`)" },
+          { id: "p5-m4", text: "Add leaderboard ranking in Redis (`ZADD` / `ZREVRANGE` Sorted Sets) for real-time contest scores" }
+        ],
+        resumeBullet: "Developed a distributed online code execution engine (LeetCode-Lite) using Java, Spring Boot, Redis Queues, Docker, and React, decoupling untrusted code compilation into resource-capped worker sandboxes and streaming real-time verdicts via Server-Sent Events (SSE)."
+      },
+      {
+        id: "proj-6",
+        category: "ai-fullstack",
+        tier: "Project 6 • Modern AI + Backend Engineering (Bonus Differentiator)",
+        difficultyBadge: "2026 Startup Favorite",
+        title: "LogSherlock AI — Production Log Anomaly Detector & Codebase RAG Copilot",
+        replaceNote: "Proves you can build real Backend AI Infrastructure (not a thin ChatGPT wrapper)",
+        stack: ["Java 17", "Spring Boot 3", "PostgreSQL + pgvector", "Redis Semantic Cache", "REST Streaming", "React"],
+        whyRecruitersCare: "Startups in 2026 love backend interns who can integrate AI into real backend workflows. Instead of a generic chat wrapper, LogSherlock ingests Java stack traces and markdown docs, chunks and stores embeddings in PostgreSQL (`pgvector`), caches similar error lookups in Redis, and pinpoints the exact file/line causing an exception.",
+        architectureFlow: "Error Stack Trace / Doc Upload -> Spring Boot Text Chunker -> Embedding API -> PostgreSQL `pgvector` Cosine Similarity Search (`<=>`) -> Redis Semantic Cache Check -> Structured JSON Root-Cause Diagnosis + Suggested Fix",
+        schema: "PostgreSQL (`pgvector`): `knowledge_chunks (id, repo_name, file_path, content_chunk, embedding VECTOR(768), metadata JSONB)` • `incident_reports (id, exception_hash UNIQUE, stack_trace, ai_diagnosis_json, resolved BOOLEAN)`",
+        interviewDefense: "Q: How did you keep AI API latency and cost low when the same `NullPointerException` happens 1,000 times in production? A: I compute a normalized hash of the exception class and top 5 stack frames (`exception_hash`) and cache the diagnosis in Redis/PostgreSQL, plus use `pgvector` cosine similarity to reuse resolutions for near-identical errors.",
+        milestones: [
+          { id: "p6-m1", text: "Set up PostgreSQL with the `pgvector` extension via Docker and build a Spring Boot document/codebase chunking pipeline" },
+          { id: "p6-m2", text: "Implement stack-trace deduplication (`SHA-256` fingerprint of top stack frames) and Redis caching to avoid redundant LLM calls" },
+          { id: "p6-m3", text: "Perform top-K hybrid retrieval (SQL keyword filter + `pgvector` cosine distance) to ground answers in actual repo files" },
+          { id: "p6-m4", text: "Build a React incident dashboard displaying stack-trace frequency, matched source files, and one-click patch diffs" }
+        ],
+        resumeBullet: "Built an AI-powered production log analyzer and codebase RAG backend in Java, Spring Boot, PostgreSQL (`pgvector`), and Redis, implementing stack-trace fingerprint deduplication and vector similarity retrieval to automate root-cause debugging."
+      }
+    ];
+
+    const WEEKLY_CHECKLIST_DEFAULT = [
+      { id: "wk-1", text: "Solve 10–14 Java DSA problems (at least 2/day, including 2 CP-style word problems)" },
+      { id: "wk-2", text: "Complete 4–5 Roadmap Subtopics and write code/notes without copy-pasting" },
+      { id: "wk-3", text: "Push at least 4 clean Git commits to your active JavaScript / Spring Boot project" },
+      { id: "wk-4", text: "Revise 1 older DSA pattern (Arrays, Binary Search, or Recursion) for speed" },
+      { id: "wk-5", text: "Take 1 timed 45-min mock OA or practice explaining your code out loud" },
+      { id: "wk-6", text: "Read 1 backend engineering blog/doc (HTTP, SQL indexing, or Java internals)" }
+    ];
+
+    const MONTHLY_TIMELINE_DATA = [
+      {
+        id: "m-dec",
+        month: "December 2026",
+        focus: "Recursion + JavaScript Foundation",
+        tag: "Month 1 • Current",
+        items: [
+          { id: "m-dec-1", text: "Master Recursion Call Stack, Subsets, Combination Sum & Permutations in Java" },
+          { id: "m-dec-2", text: "Complete Grid & Constraint Backtracking (Word Search, Rat in a Maze, N-Queens)" },
+          { id: "m-dec-3", text: "Learn JS Fundamentals (let/const, Closures, map/filter/reduce, Destructuring)" },
+          { id: "m-dec-4", text: "Build DOM & Event Delegation skills (querySelector, LocalStorage, Timers)" },
+          { id: "m-dec-5", text: "Master Async JS (Event Loop, Promises, async/await & fetch() REST calls)" },
+          { id: "m-dec-6", text: "Build & deploy Project 1: AlgoScope (Recursion & Backtracking Visualizer)" }
+        ]
+      },
+      {
+        id: "m-jan",
+        month: "January 2027",
+        focus: "Core Java Depth + Strings, Hashing & Linked Lists",
+        tag: "Month 2",
+        items: [
+          { id: "m-jan-1", text: "Finish Java OOP Pillars, Interfaces, Records, Enums & equals()/hashCode()" },
+          { id: "m-jan-2", text: "Master Java Collections, Generics, Comparators, Lambdas & Stream API" },
+          { id: "m-jan-3", text: "Learn JVM Memory (Heap/Stack/GC), Exceptions & ExecutorService Multithreading" },
+          { id: "m-jan-4", text: "Complete DSA: Strings, HashMap Internals, Prefix Sum + Map & Bit Manipulation" },
+          { id: "m-jan-5", text: "Complete DSA: Linked Lists, Floyd's Cycle, Monotonic Stack/Deque & LRU Cache" },
+          { id: "m-jan-6", text: "Solve 20+ SQL queries (INNER/LEFT JOINs, GROUP BY, CTEs & Window Functions)" }
+        ]
+      },
+      {
+        id: "m-feb",
+        month: "February 2027",
+        focus: "Spring Boot Core + React Essentials + Trees",
+        tag: "Month 3",
+        items: [
+          { id: "m-feb-1", text: "Learn React Core (Vite, JSX, Props, Lists/Keys, useState & Controlled Forms)" },
+          { id: "m-feb-2", text: "Master React Hooks & Routing (useEffect, Custom Hooks, React Router, AuthContext)" },
+          { id: "m-feb-3", text: "Learn HTTP/HTTPS, Status Codes, Maven Lifecycle & Spring Boot IoC / DI" },
+          { id: "m-feb-4", text: "Build REST Controllers, Record DTOs, @Valid Validation & @RestControllerAdvice" },
+          { id: "m-feb-5", text: "Add Servlet Filters, MDC Request Logging, RestClient & Spring Profiles" },
+          { id: "m-feb-6", text: "Complete DSA: Binary Trees (DFS/BFS, Views, LCA) & BSTs + PriorityQueue Heaps" }
+        ]
+      },
+      {
+        id: "m-mar",
+        month: "March 2027",
+        focus: "PostgreSQL + Spring Data JPA + Graphs",
+        tag: "Month 4",
+        items: [
+          { id: "m-mar-1", text: "Master PostgreSQL Schema Design (1NF–3NF), Foreign Keys & Flyway Migrations" },
+          { id: "m-mar-2", text: "Learn B-Tree/Composite/Partial Indexes & EXPLAIN ANALYZE Query Tuning" },
+          { id: "m-mar-3", text: "Master ACID Isolation Levels, MVCC & Row Locking (SELECT ... FOR UPDATE)" },
+          { id: "m-mar-4", text: "Build JPA Entities, Relationships (@OneToMany/@ManyToMany) & LAZY Fetching" },
+          { id: "m-mar-5", text: "Solve N+1 Queries (JOIN FETCH / @EntityGraph), Pageable & @Transactional" },
+          { id: "m-mar-6", text: "Complete DSA: Graphs (BFS/DFS, Cycle Detection, Topo Sort, Dijkstra & Union-Find)" }
+        ]
+      },
+      {
+        id: "m-apr",
+        month: "April 2027",
+        focus: "Spring Security (JWT) + Testing + LedgerCore",
+        tag: "Month 5",
+        items: [
+          { id: "m-apr-1", text: "Configure Spring Security 6 FilterChain, Stateless Sessions & BCrypt Hashing" },
+          { id: "m-apr-2", text: "Implement JWT Access/Refresh Tokens, OncePerRequestFilter & @PreAuthorize RBAC" },
+          { id: "m-apr-3", text: "Configure CORS cleanly and integrate React Login/Dashboard with Spring Boot" },
+          { id: "m-apr-4", text: "Write 15+ JUnit 5 & Mockito Service Unit Tests + MockMvc Controller Tests" },
+          { id: "m-apr-5", text: "Add OpenAPI / Swagger UI (with Bearer JWT) & Spring Boot Actuator Health Probes" },
+          { id: "m-apr-6", text: "Build Project 3: LedgerCore (Double-Entry FinTech Wallet + Idempotency Keys)" }
+        ]
+      },
+      {
+        id: "m-may",
+        month: "May 2027",
+        focus: "Redis + Docker + SentinelGate + Dynamic Programming",
+        tag: "Month 6",
+        items: [
+          { id: "m-may-1", text: "Master Redis Data Structures, Cache-Aside Pattern, TTL & Cache Invalidation" },
+          { id: "m-may-2", text: "Write Atomic Redis Lua Scripts & Distributed Locks (SET NX PX)" },
+          { id: "m-may-3", text: "Containerize Spring Boot + Postgres + Redis with Multi-Stage Docker & Compose" },
+          { id: "m-may-4", text: "Set up GitHub Actions CI/CD & deploy backend + DB to Render / Railway / AWS" },
+          { id: "m-may-5", text: "Build Project 2: SentinelGate (Rate-Limiter + HMAC Webhook Engine with DLQ)" },
+          { id: "m-may-6", text: "Complete DSA: Greedy Intervals + 1D & 2D Dynamic Programming (Knapsack, LCS, LIS)" }
+        ]
+      },
+      {
+        id: "m-jun",
+        month: "June 2027 (Spring Boot Finish Line)",
+        focus: "Concurrency, LLD, Deployment & Internship Ready",
+        tag: "Month 7 • Target End",
+        items: [
+          { id: "m-jun-1", text: "Build Project 4: FlashForge (100-thread Optimistic/Pessimistic Locking Proof)" },
+          { id: "m-jun-2", text: "Master SOLID Principles & Design Patterns (Singleton, Factory, Builder, Strategy)" },
+          { id: "m-jun-3", text: "Practice Machine Coding LLD (Parking Lot / Splitwise) & HLD Queues/Scaling" },
+          { id: "m-jun-4", text: "Revise Core CS Basics (OS Threads/Deadlocks & Computer Networks HTTP/TCP/DNS)" },
+          { id: "m-jun-5", text: "Polish 2–3 deployed GitHub repos with Architecture Diagrams & Live Demo URLs" },
+          { id: "m-jun-6", text: "Finalize 1-page ATS Resume & send 15+ startup applications + cold outreach DMs/wk" }
+        ]
+      }
+    ];
+
+    const READINESS_GATES = [
+      { id: "gate-1", text: "Solved 180–250+ quality DSA problems in Java across Arrays, Binary Search, Recursion, Trees, Graphs & DP" },
+      { id: "gate-2", text: "Built & deployed at least 2 Spring Boot + PostgreSQL + React/JS projects with live demo URLs" },
+      { id: "gate-3", text: "Every GitHub repository has an Architecture Diagram, API Endpoint Table, and `docker compose up` setup" },
+      { id: "gate-4", text: "1-Page ATS Resume (Jake's Resume template style) with quantified backend metrics and active GitHub/LinkedIn links" },
+      { id: "gate-5", text: "Can explain Internal Working of HashMap, JVM Memory, Spring IoC/DI, JWT Filter Chain, SQL Indexing & ACID clearly" },
+      { id: "gate-6", text: "Sending 10–15 targeted off-campus applications + 5 personalized engineer/founder cold messages every week" }
+    ];
+
+    // =========================================================================
+    // 3. APPLICATION STATE & STORAGE INITIALIZATION
+    // =========================================================================
+    const STORAGE_KEY = "java_backend_fullstack_roadmap_state_v6";
+
+    function getDefaultState() {
+      const completedSubtopics = {};
+      const expandedTopics = {};
+      const completedMapItems = {};
+      Object.values(TOPIC_MAPS_DATA).forEach((mapObj) => {
+        mapObj.nodes.forEach((node) => {
+          node.items.forEach((item) => {
+            if (item.done) completedMapItems[item.id] = true;
+          });
+        });
+      });
+      INITIAL_ROADMAP.forEach((topic, idx) => {
+        // Expand Recursion and JavaScript Core by default since the user is starting them right now!
+        if (topic.id === "dsa-recursion-backtracking" || topic.id === "fe-javascript-core" || idx === 0) {
+          expandedTopics[topic.id] = true;
+        }
+        topic.subtopics.forEach((sub) => {
+          if (sub.done) {
+            completedSubtopics[sub.id] = true;
+          }
+        });
+      });
+
+      return {
+        activeTab: "topics",
+        activeTopicMap: "dsa",
+        projectCategory: "all",
+        expandedArch: {},
+        activeTrack: "dsa",
+        selectedTopicId: "dsa-arrays-bsearch",
+        statusFilter: "all",
+        searchQuery: "",
+        completedSubtopics,
+        customSubtopics: {}, // topicId -> [{ id, title, difficulty, concepts, practice }]
+        expandedTopics,
+        completedMilestones: {},
+        completedGates: {},
+        completedWeekly: {},
+        customWeekly: [],
+        completedMonthly: {},
+        completedMapItems,
+        dailyHours: 4
+      };
+    }
+
+    let state = getDefaultState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            ...getDefaultState(),
+            ...parsed,
+            completedSubtopics: { ...getDefaultState().completedSubtopics, ...(parsed.completedSubtopics || {}) },
+            customSubtopics: parsed.customSubtopics || {},
+            expandedTopics: parsed.expandedTopics || getDefaultState().expandedTopics,
+            completedMilestones: parsed.completedMilestones || {},
+            completedGates: parsed.completedGates || {},
+            completedWeekly: parsed.completedWeekly || {},
+            customWeekly: parsed.customWeekly || [],
+            completedMonthly: parsed.completedMonthly || {},
+            completedMapItems: { ...getDefaultState().completedMapItems, ...(parsed.completedMapItems || {}) }
+          };
+        }
+      } catch (e) {
+        state = getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in sandboxed contexts
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      toast.className = "px-4 py-2.5 rounded-xl bg-zinc-950 text-yellow-400 text-xs font-semibold shadow-lg border border-yellow-400/50 transition-all duration-300";
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        setTimeout(() => toast.remove(), 250);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getAllSubtopicsForTopic(topic) {
+      const custom = state.customSubtopics[topic.id] || [];
+      return [...topic.subtopics, ...custom];
+    }
+
+    // =========================================================================
+    // 4. RENDER FUNCTIONS
+    // =========================================================================
+    function renderTopicMap() {
+      const mapId = state.activeTopicMap || "dsa";
+      const mapData = TOPIC_MAPS_DATA[mapId] || TOPIC_MAPS_DATA["dsa"];
+
+      document.querySelectorAll(".topic-map-pill").forEach((pill) => {
+        if (pill.dataset.mapId === mapId) {
+          pill.className = "topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 text-yellow-400 whitespace-nowrap transition";
+        } else {
+          pill.className = "topic-map-pill px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition";
+        }
+      });
+
+      let total = 0;
+      let done = 0;
+      mapData.nodes.forEach((n) => {
+        n.items.forEach((i) => {
+          total++;
+          if (state.completedMapItems?.[i.id]) done++;
+        });
+      });
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+      document.getElementById("topic-map-progress-text").textContent = `${done} / ${total} Done (${pct}%)`;
+      document.getElementById("topic-map-progress-bar").style.width = `${pct}%`;
+
+      const canvas = document.getElementById("topic-map-canvas");
+      canvas.innerHTML = `
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-zinc-950 text-yellow-400 mb-2">
+            ${escapeHtml(mapData.title)} Roadmap
+          </span>
+          <p class="text-xs sm:text-sm text-zinc-600">${escapeHtml(mapData.subtitle)}</p>
+        </div>
+
+        <div class="relative max-w-4xl mx-auto">
+          <!-- Central Vertical Spine (roadmap.sh style) -->
+          <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-0.5 bg-zinc-950 -translate-x-1/2"></div>
+
+          <div class="space-y-8">
+            ${mapData.nodes.map((node, idx) => {
+              const nodeDone = node.items.filter((i) => state.completedMapItems?.[i.id]).length;
+              const allNodeDone = nodeDone === node.items.length;
+              const isLeft = idx % 2 === 0;
+
+              return `
+                <div class="relative flex flex-col md:flex-row items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} gap-4 md:gap-0">
+                  <!-- Main Node Box -->
+                  <div class="w-full md:w-[44%] ${isLeft ? 'md:pr-6' : 'md:pl-6'}">
+                    <div class="rounded-xl border-2 border-zinc-950 ${allNodeDone ? 'bg-zinc-950 text-yellow-400' : 'bg-yellow-300 text-zinc-950'} p-4 shadow-sm">
+                      <div class="flex items-center justify-between gap-2 mb-1">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${allNodeDone ? 'bg-yellow-400 text-zinc-950' : 'bg-zinc-950 text-yellow-400'}">
+                          ${escapeHtml(node.status)}
+                        </span>
+                        <span class="font-mono text-xs font-bold">${nodeDone}/${node.items.length}</span>
+                      </div>
+                      <h3 class="text-sm sm:text-base font-extrabold tracking-tight">${idx + 1}. ${escapeHtml(node.title)}</h3>
+                    </div>
+                  </div>
+
+                  <!-- Center Connector Dot on Spine -->
+                  <div class="hidden md:flex w-[12%] justify-center items-center relative z-10">
+                    <div class="w-5 h-5 rounded-full border-2 border-zinc-950 ${allNodeDone ? 'bg-zinc-950' : 'bg-yellow-400'} flex items-center justify-center text-[10px] font-bold ${allNodeDone ? 'text-yellow-400' : 'text-zinc-950'}">
+                      ${allNodeDone ? '&#10003;' : idx + 1}
+                    </div>
+                  </div>
+
+                  <!-- Branching Subtopic List Card -->
+                  <div class="w-full md:w-[44%] ${isLeft ? 'md:pl-6' : 'md:pr-6'}">
+                    <div class="rounded-xl border border-zinc-300 bg-zinc-50 p-3.5">
+                      <div class="flex flex-wrap gap-1.5">
+                        ${node.items.map((item) => {
+                          const checked = !!state.completedMapItems?.[item.id];
+                          return `
+                            <button
+                              type="button"
+                              data-map-item-id="${item.id}"
+                              class="map-item-chip text-left px-2.5 py-1.5 rounded-lg text-xs font-medium border transition flex items-center gap-1.5 ${
+                                checked
+                                  ? 'bg-zinc-950 text-yellow-400 border-zinc-950 line-through'
+                                  : 'bg-white text-zinc-800 border-zinc-300 hover:border-zinc-950 hover:bg-yellow-50'
+                              }"
+                            >
+                              <span class="font-mono text-[11px]">${checked ? '[&#10003;]' : '[ ]'}</span>
+                              <span>${escapeHtml(item.text)}</span>
+                            </button>
+                          `;
+                        }).join("")}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHeaderMetrics() {
+      let totalSubs = 0;
+      let doneSubs = 0;
+
+      INITIAL_ROADMAP.forEach((topic) => {
+        const subs = getAllSubtopicsForTopic(topic);
+        subs.forEach((s) => {
+          totalSubs++;
+          if (state.completedSubtopics[s.id]) doneSubs++;
+        });
+      });
+
+      const pct = totalSubs > 0 ? Math.round((doneSubs / totalSubs) * 100) : 0;
+      document.getElementById("header-subtopics-count").textContent = `${doneSubs} / ${totalSubs}`;
+      document.getElementById("header-progress-bar").style.width = `${pct}%`;
+      document.getElementById("header-progress-pct").textContent = `${pct}%`;
+
+      // Count completed projects (a project is counted built when all its milestones are checked)
+      let builtProjects = 0;
+      PROJECTS_DATA.forEach((proj) => {
+        const allDone = proj.milestones.every((m) => state.completedMilestones[m.id]);
+        if (allDone) builtProjects++;
+      });
+      document.getElementById("header-projects-count").textContent = `${builtProjects} / ${PROJECTS_DATA.length}`;
+    }
+
+    function renderTrackSummaries() {
+      const tracks = [
+        { key: "dsa", name: "DSA in Java" },
+        { key: "frontend", name: "Frontend (HTML/CSS/JS/React)" },
+        { key: "backend", name: "Java & Spring Boot Backend" },
+        { key: "db-sys", name: "DBs, Docker & System Design" }
+      ];
+
+      const grid = document.getElementById("track-summary-grid");
+      grid.innerHTML = tracks.map((t) => {
+        let total = 0;
+        let done = 0;
+        INITIAL_ROADMAP.filter((item) => item.track === t.key).forEach((topic) => {
+          getAllSubtopicsForTopic(topic).forEach((sub) => {
+            total++;
+            if (state.completedSubtopics[sub.id]) done++;
+          });
+        });
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const isActive = state.activeTrack === t.key;
+
+        return `
+          <button
+            type="button"
+            data-select-track="${t.key}"
+            class="subject-card-btn text-left rounded-xl p-3 border-2 transition ${
+              isActive
+                ? 'bg-zinc-950 text-yellow-400 border-zinc-950 shadow-sm'
+                : 'bg-zinc-50 text-zinc-900 border-zinc-200 hover:border-zinc-950 hover:bg-yellow-50'
+            }"
+          >
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold truncate pr-2">${t.name}</span>
+              <span class="font-mono font-bold shrink-0">${done}/${total}</span>
+            </div>
+            <div class="w-full h-1.5 ${isActive ? 'bg-zinc-800' : 'bg-zinc-200'} rounded-full overflow-hidden">
+              <div class="h-full bg-yellow-400 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderRoadmap() {
+      const query = (state.searchQuery || "").trim().toLowerCase();
+      const tracksMap = {
+        "dsa": "DSA in Java",
+        "frontend": "Frontend (HTML/CSS/JS/React)",
+        "backend": "Java & Spring Boot Backend",
+        "db-sys": "DBs, Docker & System Design"
+      };
+
+      let subjectTopics = INITIAL_ROADMAP.filter((t) => t.track === state.activeTrack);
+      if (query) {
+        subjectTopics = INITIAL_ROADMAP.filter((topic) => {
+          const subs = getAllSubtopicsForTopic(topic);
+          return (
+            topic.title.toLowerCase().includes(query) ||
+            subs.some(
+              (sub) =>
+                sub.title.toLowerCase().includes(query) ||
+                (sub.concepts && sub.concepts.toLowerCase().includes(query)) ||
+                (sub.practice && sub.practice.toLowerCase().includes(query))
+            )
+          );
+        });
+      }
+
+      document.getElementById("selected-subject-heading").textContent = query
+        ? `Search Results`
+        : `${tracksMap[state.activeTrack] || "Subject"} Topics`;
+      document.getElementById("selected-subject-count").textContent = `${subjectTopics.length} Topic${subjectTopics.length === 1 ? "" : "s"}`;
+
+      const topicsListEl = document.getElementById("roadmap-topics-list");
+      const subtopicsPanelEl = document.getElementById("roadmap-subtopics-panel");
+
+      if (subjectTopics.length === 0) {
+        topicsListEl.innerHTML = `<p class="text-xs text-zinc-500 py-4 text-center">No matching topics.</p>`;
+        subtopicsPanelEl.innerHTML = `
+          <div class="text-center py-8 space-y-3">
+            <p class="text-sm font-semibold text-zinc-800">No subtopics matched "${escapeHtml(state.searchQuery)}".</p>
+            <button type="button" id="clear-roadmap-search-inline" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 text-yellow-400">
+              Clear Search
+            </button>
+          </div>
+        `;
+        const clearInline = document.getElementById("clear-roadmap-search-inline");
+        if (clearInline) {
+          clearInline.addEventListener("click", () => {
+            state.searchQuery = "";
+            document.getElementById("roadmap-search-input").value = "";
+            document.getElementById("clear-search-btn").classList.add("hidden");
+            renderRoadmap();
+          });
+        }
+        return;
+      }
+
+      // Ensure selectedTopicId is valid within the visible list
+      let selectedTopic = subjectTopics.find((t) => t.id === state.selectedTopicId);
+      if (!selectedTopic) {
+        selectedTopic = subjectTopics[0];
+        state.selectedTopicId = selectedTopic.id;
+      }
+
+      // Render Left Column: Topics
+      topicsListEl.innerHTML = subjectTopics.map((topic) => {
+        const subs = getAllSubtopicsForTopic(topic);
+        const doneCount = subs.filter((sub) => state.completedSubtopics[sub.id]).length;
+        const isSelected = topic.id === selectedTopic.id;
+        const cleanTitle = topic.title.replace(/^\d+\.\s*/, "");
+
+        return `
+          <button
+            type="button"
+            data-select-topic-id="${topic.id}"
+            class="select-topic-btn w-full text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
+              isSelected
+                ? 'bg-yellow-100 border-zinc-950 text-zinc-950 shadow-sm'
+                : 'bg-zinc-50 border-zinc-200 text-zinc-800 hover:bg-white hover:border-zinc-400'
+            }"
+          >
+            <div class="min-w-0">
+              <div class="text-xs font-bold truncate">${escapeHtml(cleanTitle)}</div>
+              <div class="text-[11px] text-zinc-500 mt-0.5 font-mono">~${topic.estHours} hrs &bull; ${escapeHtml(topic.badge)}</div>
+            </div>
+            <span class="font-mono text-xs font-bold px-2 py-0.5 rounded shrink-0 ${
+              doneCount === subs.length
+                ? 'bg-zinc-950 text-yellow-400'
+                : isSelected
+                ? 'bg-zinc-950 text-white'
+                : 'bg-white text-zinc-700 border border-zinc-300'
+            }">${doneCount}/${subs.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      // Render Right Column: Subtopics of Selected Topic
+      const allSubs = getAllSubtopicsForTopic(selectedTopic);
+      const visibleSubs = query
+        ? allSubs.filter(
+            (sub) =>
+              selectedTopic.title.toLowerCase().includes(query) ||
+              sub.title.toLowerCase().includes(query) ||
+              (sub.concepts && sub.concepts.toLowerCase().includes(query)) ||
+              (sub.practice && sub.practice.toLowerCase().includes(query))
+          )
+        : allSubs;
+
+      const doneCount = allSubs.filter((sub) => state.completedSubtopics[sub.id]).length;
+      const pct = allSubs.length > 0 ? Math.round((doneCount / allSubs.length) * 100) : 0;
+
+      subtopicsPanelEl.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-zinc-200">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="text-[11px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-zinc-950 text-yellow-400">${escapeHtml(selectedTopic.trackLabel)}</span>
+              <span class="text-[11px] font-mono text-zinc-500">~${selectedTopic.estHours} hrs &bull; ${escapeHtml(selectedTopic.priority)}</span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-zinc-950">${escapeHtml(selectedTopic.title)}</h3>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="font-mono text-xs font-bold text-zinc-950">${doneCount}/${allSubs.length} (${pct}%)</span>
+            <button type="button" data-action="complete-topic" data-topic-id="${selectedTopic.id}" class="topic-bulk-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-950 hover:bg-zinc-800 text-yellow-400 transition">
+              Check All
+            </button>
+            <button type="button" data-action="reset-topic" data-topic-id="${selectedTopic.id}" class="topic-bulk-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white hover:bg-zinc-100 text-zinc-700 border border-zinc-300 transition">
+              Uncheck All
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-300 rounded-xl p-3 text-xs text-zinc-800">
+          <strong class="text-zinc-950">Why this matters:</strong> ${escapeHtml(selectedTopic.whyItMatters)}
+        </div>
+
+        <div class="divide-y divide-zinc-200 border border-zinc-200 rounded-xl overflow-hidden bg-white">
+          ${visibleSubs.map((sub) => {
+            const checked = !!state.completedSubtopics[sub.id];
+            let diffColor = "text-zinc-700 bg-zinc-100 border-zinc-300";
+            if (sub.difficulty === "Medium") diffColor = "text-zinc-950 bg-yellow-100 border-yellow-400";
+            if (sub.difficulty === "Hard") diffColor = "text-yellow-400 bg-zinc-950 border-zinc-950";
+
+            return `
+              <label class="subtopic-row flex items-start gap-3.5 p-3.5 cursor-pointer ${checked ? 'bg-zinc-50' : 'bg-white'}">
+                <input
+                  type="checkbox"
+                  data-subtopic-id="${sub.id}"
+                  class="subtopic-checkbox mt-1 w-4 h-4 rounded accent-zinc-950 cursor-pointer shrink-0"
+                  ${checked ? 'checked' : ''}
+                />
+                <div class="flex-1 min-w-0 space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs sm:text-sm font-semibold ${checked ? 'line-through text-zinc-400' : 'text-zinc-950'}">
+                      ${escapeHtml(sub.title)}
+                    </span>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded border ${diffColor}">
+                      ${escapeHtml(sub.difficulty)}
+                    </span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-xs pt-0.5">
+                    <div class="text-zinc-600">
+                      <span class="text-zinc-900 font-medium">Sub-Concepts:</span> ${escapeHtml(sub.concepts)}
+                    </div>
+                    <div class="text-zinc-600">
+                      <span class="text-zinc-900 font-medium">Practice:</span> ${escapeHtml(sub.practice)}
+                    </div>
+                  </div>
+                </div>
+              </label>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+          <input
+            type="text"
+            id="custom-sub-input-${selectedTopic.id}"
+            placeholder="Add your own subtopic or problem to this topic..."
+            class="flex-1 bg-white border border-zinc-300 rounded-lg px-3 py-1.5 text-xs text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-zinc-950"
+          />
+          <button
+            type="button"
+            data-add-custom-topic="${selectedTopic.id}"
+            class="add-custom-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 hover:bg-zinc-800 text-yellow-400 transition shrink-0"
+          >
+            + Add Subtopic
+          </button>
+        </div>
+      `;
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects-container");
+      const activeCat = state.projectCategory || "all";
+
+      document.querySelectorAll(".proj-cat-pill").forEach((pill) => {
+        if (pill.dataset.projCat === activeCat) {
+          pill.className = "proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-950 text-yellow-400 whitespace-nowrap transition";
+        } else {
+          pill.className = "proj-cat-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 text-zinc-700 hover:text-zinc-950 whitespace-nowrap transition";
+        }
+      });
+
+      const visibleProjects = PROJECTS_DATA.filter(
+        (p) => activeCat === "all" || p.category === activeCat
+      );
+
+      container.innerHTML = visibleProjects.map((proj) => {
+        const doneCount = proj.milestones.filter((m) => state.completedMilestones[m.id]).length;
+        const pct = Math.round((doneCount / proj.milestones.length) * 100);
+        const showDefense = !!state.expandedArch?.[proj.id];
+
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border ${pct === 100 ? 'border-zinc-950' : 'border-zinc-200'}">
+            <div class="space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-mono font-semibold text-zinc-800 bg-zinc-100 px-2.5 py-0.5 rounded-full border border-zinc-300">
+                    ${escapeHtml(proj.tier)}
+                  </span>
+                  <span class="text-[11px] font-semibold text-zinc-950 bg-yellow-100 px-2.5 py-0.5 rounded-full border border-yellow-400">
+                    ${escapeHtml(proj.difficultyBadge)}
+                  </span>
+                </div>
+                <span class="font-mono text-xs font-bold text-zinc-950">${doneCount}/${proj.milestones.length} (${pct}%)</span>
+              </div>
+
+              <div>
+                <h3 class="text-base sm:text-lg font-bold text-zinc-950">${escapeHtml(proj.title)}</h3>
+                <p class="text-[11px] font-semibold text-zinc-700 mt-0.5"><span class="bg-yellow-200 px-1 rounded">&#9733; Stand-Out Upgrade:</span> ${escapeHtml(proj.replaceNote)}</p>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${proj.stack.map((tech) => `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-950 text-yellow-400">${escapeHtml(tech)}</span>`).join("")}
+              </div>
+
+              <p class="text-xs text-zinc-700 leading-relaxed">
+                <strong class="text-zinc-950">Why this makes you stand out:</strong> ${escapeHtml(proj.whyRecruitersCare)}
+              </p>
+
+              <!-- System Architecture Request Flow -->
+              <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-mono text-zinc-800 leading-relaxed">
+                <span class="text-zinc-950 font-bold block mb-1 uppercase tracking-wider text-[10px]">Request &amp; System Architecture Flow:</span>
+                ${escapeHtml(proj.architectureFlow)}
+              </div>
+
+              <!-- Database & Storage Schema -->
+              <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-900 text-xs font-mono text-zinc-200 leading-relaxed">
+                <span class="text-yellow-400 font-bold block mb-1 uppercase tracking-wider text-[10px]">Production Database &amp; Cache Schema:</span>
+                ${escapeHtml(proj.schema)}
+              </div>
+
+              <!-- Interview Defense Q&A Toggle -->
+              <div class="border border-yellow-400 rounded-xl overflow-hidden bg-yellow-50">
+                <button
+                  type="button"
+                  data-toggle-defense="${proj.id}"
+                  class="toggle-defense-btn w-full px-3.5 py-2 text-left text-xs font-bold text-zinc-950 hover:bg-yellow-100 flex items-center justify-between transition"
+                >
+                  <span>Interview Defense: Tough Question Recruiters Will Ask</span>
+                  <span class="font-mono text-[11px]">${showDefense ? 'Hide &#9650;' : 'Reveal Answer &#9660;'}</span>
+                </button>
+                <div class="${showDefense ? 'block' : 'hidden'} px-3.5 pb-3 pt-1.5 text-xs text-zinc-800 border-t border-yellow-300 leading-relaxed bg-white">
+                  ${escapeHtml(proj.interviewDefense)}
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-zinc-900">Engineering Build Checklist:</span>
+                  <button
+                    type="button"
+                    data-complete-project="${proj.id}"
+                    class="complete-proj-btn text-[11px] font-semibold text-zinc-900 underline hover:text-zinc-600 transition"
+                  >
+                    ${pct === 100 ? 'Reset Milestones' : 'Check All Milestones'}
+                  </button>
+                </div>
+                ${proj.milestones.map((m) => {
+                  const checked = !!state.completedMilestones[m.id];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2 rounded-lg bg-zinc-50 hover:bg-yellow-50 border border-zinc-200 cursor-pointer text-xs">
+                      <input
+                        type="checkbox"
+                        data-milestone-id="${m.id}"
+                        class="project-milestone-checkbox mt-0.5 w-4 h-4 rounded accent-zinc-950 cursor-pointer"
+                        ${checked ? 'checked' : ''}
+                      />
+                      <span class="${checked ? 'line-through text-zinc-400' : 'text-zinc-800'}">${escapeHtml(m.text)}</span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-zinc-200 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-zinc-950 uppercase tracking-wider">Quantified ATS Resume Bullet</span>
+                <button
+                  type="button"
+                  data-copy-bullet="${escapeHtml(proj.resumeBullet)}"
+                  class="copy-bullet-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-zinc-950 hover:bg-zinc-800 text-yellow-400 transition"
+                >
+                  Copy Bullet
+                </button>
+              </div>
+              <p class="text-xs text-zinc-700 italic bg-zinc-50 p-2.5 rounded-lg border border-zinc-200">
+                "&bull; ${escapeHtml(proj.resumeBullet)}"
+              </p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderTimelineAndChecklist() {
+      // 1. Daily Study Time-Split Planner
+      const hrs = Number(state.dailyHours) || 4;
+      const weekly = hrs * 7;
+      document.getElementById("hours-readout").textContent = `${hrs.toFixed(1)} hrs / day (${weekly.toFixed(0)}h / wk)`;
+
+      const splits = [
+        { label: "DSA in Java (Recursion -> Trees -> Graphs -> DP + 2 Problems/Day)", ratio: 0.35, color: "bg-zinc-950" },
+        { label: "Backend Core (Core Java -> Spring Boot -> JPA -> PostgreSQL -> Redis)", ratio: 0.40, color: "bg-yellow-500" },
+        { label: "Frontend Bridge (JavaScript ES6+ -> DOM -> Fetch -> React Essentials)", ratio: 0.15, color: "bg-zinc-600" },
+        { label: "Portfolio Projects, Git Commits & Off-Campus Cold Outreach", ratio: 0.10, color: "bg-zinc-400" }
+      ];
+
+      document.getElementById("time-allocation-cards").innerHTML = splits.map((s) => {
+        const daily = (hrs * s.ratio).toFixed(1);
+        const wk = (weekly * s.ratio).toFixed(1);
+        return `
+          <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-zinc-800 font-medium">${s.label}</span>
+              <span class="font-mono font-bold text-zinc-950 shrink-0 ml-2">${daily}h/day (${wk}h/wk)</span>
+            </div>
+            <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden mt-2">
+              <div class="h-full ${s.color}" style="width: ${s.ratio * 100}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 2. Weekly Checklist
+      const allWeekly = [...WEEKLY_CHECKLIST_DEFAULT, ...(state.customWeekly || [])];
+      const weeklyDone = allWeekly.filter((w) => state.completedWeekly?.[w.id]).length;
+      document.getElementById("weekly-progress-badge").textContent = `${weeklyDone} / ${allWeekly.length}`;
+
+      document.getElementById("weekly-checklist-container").innerHTML = allWeekly.map((w) => {
+        const checked = !!state.completedWeekly?.[w.id];
+        return `
+          <label class="flex items-start gap-3 p-2.5 rounded-xl bg-zinc-50 hover:bg-yellow-50 border border-zinc-200 cursor-pointer text-xs">
+            <input
+              type="checkbox"
+              data-weekly-id="${w.id}"
+              class="weekly-checkbox mt-0.5 w-4 h-4 rounded accent-zinc-950 cursor-pointer shrink-0"
+              ${checked ? 'checked' : ''}
+            />
+            <span class="${checked ? 'line-through text-zinc-400' : 'text-zinc-800 font-medium'}">${escapeHtml(w.text)}</span>
+          </label>
+        `;
+      }).join("");
+
+      // 3. Monthly Timeline (Dec 2026 -> June 2027)
+      let totalMonthlyItems = 0;
+      let doneMonthlyItems = 0;
+      MONTHLY_TIMELINE_DATA.forEach((m) => {
+        m.items.forEach((item) => {
+          totalMonthlyItems++;
+          if (state.completedMonthly?.[item.id]) doneMonthlyItems++;
+        });
+      });
+      document.getElementById("timeline-progress-readout").textContent = `${doneMonthlyItems} / ${totalMonthlyItems} Done`;
+
+      document.getElementById("monthly-timeline-container").innerHTML = MONTHLY_TIMELINE_DATA.map((m) => {
+        const mDone = m.items.filter((i) => state.completedMonthly?.[i.id]).length;
+        const pct = Math.round((mDone / m.items.length) * 100);
+        const isCurrent = m.tag.includes("Current");
+        const isFinish = m.tag.includes("Target End");
+
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border ${pct === 100 ? 'border-zinc-950' : isFinish ? 'border-yellow-500 border-2' : 'border-zinc-200'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded ${isCurrent || isFinish ? 'bg-zinc-950 text-yellow-400' : 'bg-yellow-100 text-zinc-950 border border-yellow-400'}">
+                    ${escapeHtml(m.tag)}
+                  </span>
+                  <span class="text-xs font-bold text-zinc-950">${escapeHtml(m.month)}</span>
+                </div>
+                <h4 class="text-sm font-bold text-zinc-900">${escapeHtml(m.focus)}</h4>
+              </div>
+              <span class="font-mono text-xs font-bold text-zinc-950 shrink-0">${mDone}/${m.items.length}</span>
+            </div>
+
+            <div class="w-full h-1.5 bg-zinc-200 rounded-full overflow-hidden">
+              <div class="h-full bg-yellow-500 transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+              ${m.items.map((item) => {
+                const checked = !!state.completedMonthly?.[item.id];
+                return `
+                  <label class="flex items-start gap-2.5 p-2 rounded-lg bg-zinc-50 hover:bg-yellow-50 border border-zinc-200 cursor-pointer text-xs">
+                    <input
+                      type="checkbox"
+                      data-monthly-id="${item.id}"
+                      class="monthly-checkbox mt-0.5 w-4 h-4 rounded accent-zinc-950 cursor-pointer shrink-0"
+                      ${checked ? 'checked' : ''}
+                    />
+                    <span class="${checked ? 'line-through text-zinc-400' : 'text-zinc-800'}">${escapeHtml(item.text)}</span>
+                  </label>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderInternshipPlaybook() {
+      updateDmPreview();
+
+      const gatesContainer = document.getElementById("readiness-gates-list");
+      gatesContainer.innerHTML = READINESS_GATES.map((g) => {
+        const checked = !!state.completedGates[g.id];
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-zinc-50 hover:bg-yellow-50 border border-zinc-200 cursor-pointer text-xs">
+            <input
+              type="checkbox"
+              data-gate-id="${g.id}"
+              class="gate-checkbox mt-0.5 w-4 h-4 rounded accent-zinc-950 cursor-pointer"
+              ${checked ? 'checked' : ''}
+            />
+            <span class="${checked ? 'line-through text-zinc-400' : 'text-zinc-800 font-medium'}">${escapeHtml(g.text)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function updateDmPreview() {
+      const name = (document.getElementById("dm-name")?.value || "Ayush").trim();
+      const recipient = (document.getElementById("dm-recipient")?.value || "Hiring Manager").trim();
+      const company = (document.getElementById("dm-company")?.value || "your team").trim();
+      const project = document.getElementById("dm-project")?.value || "a Spring Boot + PostgreSQL backend service";
+
+      const text = `Subject: Software Engineering Intern (Backend / Full-Stack) — Java & Spring Boot | ${name}\n\nHi ${recipient},\n\nI've been following ${company}'s engineering work and noticed your team builds high-scale backend services.\n\nI'm a Full-Stack developer with a strong focus on Java Backend engineering. Recently, I built ${project} (live demo + Dockerized GitHub repo linked below), and I've solved 200+ DSA problems in Java.\n\nI'd love to contribute as a Backend / Full-Stack Intern at ${company}. Could I share my 1-page resume or a 2-minute architecture walkthrough of my project?\n\nBest regards,\n${name}\nGitHub: github.com/${name.toLowerCase().replace(/[^a-z0-9]/g, "")} | Portfolio: [Live Link]`;
+
+      const preview = document.getElementById("dm-preview-box");
+      if (preview) preview.textContent = text;
+    }
+
+    function switchTab(tabName) {
+      const validTabs = ["topics", "roadmap", "timeline", "projects", "internship"];
+      const safeTab = validTabs.includes(tabName) ? tabName : "topics";
+      state.activeTab = safeTab;
+      saveState();
+
+      validTabs.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          el.classList.toggle("hidden", v !== safeTab);
+        }
+      });
+
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        if (btn.dataset.tab === safeTab) {
+          btn.className = "nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-zinc-950 text-yellow-400";
+        } else {
+          btn.className = "nav-tab-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100";
+        }
+      });
+    }
+
+    function renderAll() {
+      renderTopicMap();
+      renderHeaderMetrics();
+      renderTrackSummaries();
+      renderRoadmap();
+      renderProjects();
+      renderTimelineAndChecklist();
+      renderInternshipPlaybook();
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          () => showToast(successMsg),
+          () => fallbackCopy(text, successMsg)
+        );
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copied!");
+      }
+      ta.remove();
+    }
+
+    // =========================================================================
+    // 5. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      switchTab(state.activeTab || "topics");
+      document.getElementById("daily-hours-slider").value = state.dailyHours || 4;
+      renderAll();
+
+      // Main Navigation Tabs
+      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Topic Map Selector Pills (Tab 1: Topics)
+      document.getElementById("topic-map-selector").addEventListener("click", (e) => {
+        const pill = e.target.closest(".topic-map-pill");
+        if (!pill) return;
+        state.activeTopicMap = pill.dataset.mapId;
+        saveState();
+        renderTopicMap();
+      });
+
+      // Topic Map Subtopic Chip Toggle (Tab 1: Topics)
+      document.getElementById("topic-map-canvas").addEventListener("click", (e) => {
+        const chip = e.target.closest(".map-item-chip");
+        if (!chip) return;
+        const itemId = chip.dataset.mapItemId;
+        if (!state.completedMapItems) state.completedMapItems = {};
+        state.completedMapItems[itemId] = !state.completedMapItems[itemId];
+        saveState();
+        renderTopicMap();
+      });
+
+      // Tab 2: Subject Card Selector (DSA in Java, Frontend, Java & Spring Boot, DBs)
+      document.getElementById("track-summary-grid").addEventListener("click", (e) => {
+        const card = e.target.closest(".subject-card-btn");
+        if (!card) return;
+        state.activeTrack = card.dataset.selectTrack;
+        const firstTopic = INITIAL_ROADMAP.find((t) => t.track === state.activeTrack);
+        if (firstTopic) state.selectedTopicId = firstTopic.id;
+        saveState();
+        renderTrackSummaries();
+        renderRoadmap();
+      });
+
+      // Tab 2: Left Column Topic Selection
+      document.getElementById("roadmap-topics-list").addEventListener("click", (e) => {
+        const btn = e.target.closest(".select-topic-btn");
+        if (!btn) return;
+        state.selectedTopicId = btn.dataset.selectTopicId;
+        saveState();
+        renderRoadmap();
+      });
+
+      // Tab 2: Search Input
+      const searchInput = document.getElementById("roadmap-search-input");
+      const clearSearchBtn = document.getElementById("clear-search-btn");
+      searchInput.addEventListener("input", () => {
+        state.searchQuery = searchInput.value;
+        clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+        renderRoadmap();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        state.searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderRoadmap();
+      });
+
+      // Reset Progress to Default Baseline
+      const handleReset = () => {
+        state = getDefaultState();
+        saveState();
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderAll();
+        showToast("Reset to your starting baseline (Java, Arrays, Binary Search, HTML/CSS done)!");
+      };
+      document.getElementById("reset-progress-btn").addEventListener("click", handleReset);
+      document.getElementById("reset-progress-btn-desktop").addEventListener("click", handleReset);
+
+      // Tab 2: Right Column Subtopics Panel (Checkboxes, Bulk Check, Custom Subtopic)
+      const subtopicsPanel = document.getElementById("roadmap-subtopics-panel");
+      subtopicsPanel.addEventListener("click", (e) => {
+        const bulkBtn = e.target.closest(".topic-bulk-btn");
+        if (bulkBtn) {
+          const topicId = bulkBtn.dataset.topicId;
+          const markDone = bulkBtn.dataset.action === "complete-topic";
+          const topic = INITIAL_ROADMAP.find((t) => t.id === topicId);
+          if (topic) {
+            getAllSubtopicsForTopic(topic).forEach((sub) => {
+              state.completedSubtopics[sub.id] = markDone;
+            });
+            saveState();
+            renderAll();
+            showToast(markDone ? `Completed all subtopics in ${topic.title}!` : `Reset subtopics in ${topic.title}`);
+          }
+          return;
+        }
+
+        const addCustomBtn = e.target.closest(".add-custom-sub-btn");
+        if (addCustomBtn) {
+          const topicId = addCustomBtn.dataset.addCustomTopic;
+          const input = document.getElementById(`custom-sub-input-${topicId}`);
+          const text = (input?.value || "").trim();
+          if (!text) {
+            showToast("Type a subtopic or problem name first!");
+            return;
+          }
+          if (!state.customSubtopics[topicId]) state.customSubtopics[topicId] = [];
+          const newId = `custom-${topicId}-${Date.now()}`;
+          state.customSubtopics[topicId].push({
+            id: newId,
+            title: text,
+            difficulty: "Custom",
+            concepts: "Personal study target",
+            practice: "Added by you"
+          });
+          input.value = "";
+          saveState();
+          renderAll();
+          showToast("Added custom subtopic!");
+        }
+      });
+
+      subtopicsPanel.addEventListener("change", (e) => {
+        const cb = e.target.closest(".subtopic-checkbox");
+        if (!cb) return;
+        const subId = cb.dataset.subtopicId;
+        state.completedSubtopics[subId] = cb.checked;
+        saveState();
+        renderHeaderMetrics();
+        renderTrackSummaries();
+        renderRoadmap();
+      });
+
+      // Projects Container Delegation
+      const projectsContainer = document.getElementById("projects-container");
+      projectsContainer.addEventListener("change", (e) => {
+        const cb = e.target.closest(".project-milestone-checkbox");
+        if (!cb) return;
+        state.completedMilestones[cb.dataset.milestoneId] = cb.checked;
+        saveState();
+        renderHeaderMetrics();
+        renderProjects();
+      });
+      const projCatContainer = document.getElementById("project-category-filters");
+      if (projCatContainer) {
+        projCatContainer.addEventListener("click", (e) => {
+          const pill = e.target.closest(".proj-cat-pill");
+          if (!pill) return;
+          state.projectCategory = pill.dataset.projCat;
+          saveState();
+          renderProjects();
+        });
+      }
+
+      projectsContainer.addEventListener("click", (e) => {
+        const copyBtn = e.target.closest(".copy-bullet-btn");
+        if (copyBtn) {
+          copyTextToClipboard(copyBtn.dataset.copyBullet, "ATS Resume Bullet copied to clipboard!");
+          return;
+        }
+
+        const defenseBtn = e.target.closest(".toggle-defense-btn");
+        if (defenseBtn) {
+          const pid = defenseBtn.dataset.toggleDefense;
+          if (!state.expandedArch) state.expandedArch = {};
+          state.expandedArch[pid] = !state.expandedArch[pid];
+          saveState();
+          renderProjects();
+          return;
+        }
+
+        const completeProjBtn = e.target.closest(".complete-proj-btn");
+        if (completeProjBtn) {
+          const pid = completeProjBtn.dataset.completeProject;
+          const proj = PROJECTS_DATA.find((p) => p.id === pid);
+          if (proj) {
+            const allDone = proj.milestones.every((m) => state.completedMilestones[m.id]);
+            proj.milestones.forEach((m) => {
+              state.completedMilestones[m.id] = !allDone;
+            });
+            saveState();
+            renderHeaderMetrics();
+            renderProjects();
+            showToast(!allDone ? `Marked all milestones complete for ${proj.title}!` : `Reset milestones for ${proj.title}`);
+          }
+        }
+      });
+
+      // Internship Playbook Controls
+      const slider = document.getElementById("daily-hours-slider");
+      slider.addEventListener("input", () => {
+        state.dailyHours = Number(slider.value);
+        saveState();
+        renderTimelineAndChecklist();
+      });
+
+      document.getElementById("weekly-checklist-container").addEventListener("change", (e) => {
+        const cb = e.target.closest(".weekly-checkbox");
+        if (!cb) return;
+        if (!state.completedWeekly) state.completedWeekly = {};
+        state.completedWeekly[cb.dataset.weeklyId] = cb.checked;
+        saveState();
+        renderTimelineAndChecklist();
+      });
+
+      document.getElementById("reset-weekly-btn").addEventListener("click", () => {
+        state.completedWeekly = {};
+        saveState();
+        renderTimelineAndChecklist();
+        showToast("Weekly checklist reset for a fresh week!");
+      });
+
+      document.getElementById("add-weekly-btn").addEventListener("click", () => {
+        const input = document.getElementById("custom-weekly-input");
+        const text = (input?.value || "").trim();
+        if (!text) {
+          showToast("Type a weekly task first!");
+          return;
+        }
+        if (!state.customWeekly) state.customWeekly = [];
+        state.customWeekly.push({ id: `wk-custom-${Date.now()}`, text });
+        input.value = "";
+        saveState();
+        renderTimelineAndChecklist();
+        showToast("Added to this week's checklist!");
+      });
+
+      document.getElementById("monthly-timeline-container").addEventListener("change", (e) => {
+        const cb = e.target.closest(".monthly-checkbox");
+        if (!cb) return;
+        if (!state.completedMonthly) state.completedMonthly = {};
+        state.completedMonthly[cb.dataset.monthlyId] = cb.checked;
+        saveState();
+        renderTimelineAndChecklist();
+      });
+
+      ["dm-name", "dm-recipient", "dm-company", "dm-project"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener("input", updateDmPreview);
+          el.addEventListener("change", updateDmPreview);
+        }
+      });
+
+      document.getElementById("copy-dm-btn").addEventListener("click", () => {
+        const text = document.getElementById("dm-preview-box")?.textContent || "";
+        copyTextToClipboard(text, "Outreach message copied to clipboard!");
+      });
+
+      document.getElementById("readiness-gates-list").addEventListener("change", (e) => {
+        const cb = e.target.closest(".gate-checkbox");
+        if (!cb) return;
+        state.completedGates[cb.dataset.gateId] = cb.checked;
+        saveState();
+        renderInternshipPlaybook();
+      });
+
+
+    });
+  </script>
+</body>
+</html>
